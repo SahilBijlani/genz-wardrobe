@@ -8,19 +8,13 @@ const AboutPage = () => {
         <h1 className="text-center">About Us</h1>
         <hr />
         <p className="lead text-center">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Nostrum
-          facere doloremque veritatis odit similique sequi. Odit amet fuga nam
-          quam quasi facilis sed doloremque saepe sint perspiciatis explicabo
-          totam vero quas provident ipsam, veritatis nostrum velit quos
-          recusandae est mollitia esse fugit dolore laudantium. Ex vel explicabo
-          earum unde eligendi autem praesentium, doloremque distinctio nesciunt
-          porro tempore quis eaque labore voluptatibus ea necessitatibus
-          exercitationem tempora molestias. Ad consequuntur veniam sequi ullam
-          tempore vel tenetur soluta dolore sunt maxime aliquam corporis est,
-          quo saepe dolorem optio minus sint nemo totam dolorum! Reprehenderit
-          delectus expedita a alias nam recusandae illo debitis repellat libero,
-          quasi explicabo molestiae saepe, dolorem tempore itaque eveniet quam
-          dignissimos blanditiis excepturi harum numquam vel nihil? Ipsum
+        GenZ Wardrobe is more than just a fashion brand – it’s a movement that defines the bold, dynamic, and ever-evolving spirit of the new generation. We believe that fashion is an extension of one’s personality, and our mission is to provide trendy, high-quality, and affordable clothing that empowers individuals to express themselves with confidence.
+
+At GenZ Wardrobe, we stay ahead of the curve by curating styles that resonate with the latest fashion trends while ensuring comfort and durability. Whether it’s streetwear, casuals, or statement pieces, our collections are designed to keep you stylish in every season. We take pride in offering a diverse range of outfits that cater to different moods, occasions, and personalities, allowing our customers to embrace their uniqueness.
+
+Sustainability and ethical fashion are at the core of what we do. We are committed to reducing fashion waste by promoting conscious shopping and sourcing materials responsibly. Our vision is to create a wardrobe that not only looks good but also contributes to a better future for fashion and the planet.
+
+GenZ Wardrobe is not just about clothing; it’s about building a community of fashion-forward individuals who dare to be different. Whether you’re looking for everyday essentials or bold statement pieces, we’ve got you covered. Join us in redefining fashion, one outfit at a time.
         </p>
 
         <h2 className="text-center py-4">Our Products</h2>
