@@ -1,54 +1,133 @@
-import React from "react";
+import React, { useState } from "react";
+import emailjs from "@emailjs/browser";
 import { Footer, Navbar } from "../components";
+
 const ContactPage = () => {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
+
+  const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  // Handle input change
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData({ ...formData, [name]: value });
+  };
+
+  // Validate email format
+  const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+  // Handle form submission
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setError("");
+
+    if (!isValidEmail(formData.email)) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+    if (formData.message.trim().length < 10) {
+      setError("Message should be at least 10 characters long.");
+      return;
+    }
+
+    setLoading(true);
+
+    emailjs
+      .send(
+        "service_7gu88yx", // Replace with your EmailJS Service ID
+        "template_plhsgkw", // Replace with your EmailJS Template ID
+        formData,
+        "LhurD_t7uWwbXQBUY" // Replace with your EmailJS Public Key
+      )
+      .then(
+        (response) => {
+          console.log("Email sent successfully!", response.status, response.text);
+          setSubmitted(true);
+          setLoading(false);
+        },
+        (err) => {
+          console.error("Failed to send email:", err);
+          setError("Failed to send message. Please try again later.");
+          setLoading(false);
+        }
+      );
+  };
+
   return (
     <>
       <Navbar />
       <div className="container my-3 py-3">
         <h1 className="text-center">Contact Us</h1>
         <hr />
-        <div class="row my-4 h-100">
-          <div className="col-md-4 col-lg-4 col-sm-8 mx-auto">
-            <form>
-              <div class="form my-3">
-                <label for="Name">Name</label>
-                <input
-                  type="email"
-                  class="form-control"
-                  id="Name"
-                  placeholder="Enter your name"
-                />
+        
+        <div className="row my-4 h-100">
+          <div className="col-md-6 col-lg-5 col-sm-8 mx-auto">
+            {submitted ? (
+              <div className="alert alert-success text-center">
+                ✅ Thank You! Your message has been sent.
               </div>
-              <div class="form my-3">
-                <label for="Email">Email</label>
-                <input
-                  type="email"
-                  class="form-control"
-                  id="Email"
-                  placeholder="name@example.com"
-                />
-              </div>
-              <div class="form  my-3">
-                <label for="Password">Message</label>
-                <textarea
-                  rows={5}
-                  class="form-control"
-                  id="Password"
-                  placeholder="Enter your message"
-                />
-              </div>
-              <div className="text-center">
-                <button
-                  class="my-2 px-4 mx-auto btn btn-dark"
-                  type="submit"
-                  disabled
-                >
-                  Send
-                </button>
-              </div>
-            </form>
+            ) : (
+              <form onSubmit={handleSubmit}>
+                {error && <p className="alert alert-danger">{error}</p>}
+
+                <div className="form-group my-3">
+                  <label htmlFor="name">Name</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
+
+                <div className="form-group my-3">
+                  <label htmlFor="email">Email</label>
+                  <input
+                    type="email"
+                    className="form-control"
+                    id="email"
+                    name="email"
+                    placeholder="name@example.com"
+                    value={formData.email}
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
+
+                <div className="form-group my-3">
+                  <label htmlFor="message">Message</label>
+                  <textarea
+                    rows={5}
+                    className="form-control"
+                    id="message"
+                    name="message"
+                    placeholder="Enter your message"
+                    value={formData.message}
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
+
+                <div className="text-center">
+                  <button className="my-2 px-4 btn btn-dark" type="submit" disabled={loading}>
+                    {loading ? "Sending..." : "Send"}
+                  </button>
+                </div>
+              </form>
+            )}
           </div>
         </div>
+        <br />
       </div>
       <Footer />
     </>
