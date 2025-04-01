@@ -136,7 +136,7 @@ const Cart = () => {
 
                     <Link
                       to="/checkout"
-                      className="btn btn-dark btn-lg btn-block"
+                      className="btn btn-dark btn-lg btn-block mb-4"
                     >
                       Go to checkout
                     </Link>

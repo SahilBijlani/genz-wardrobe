@@ -66,7 +66,7 @@ const Register = () => {
                 </p>
               </div>
               <div className="text-center">
-                <button className="my-2 mx-auto btn btn-dark" type="submit">
+                <button className="my-2 mx-auto btn btn-dark mb-4" type="submit">
                   Register
                 </button>
               </div>

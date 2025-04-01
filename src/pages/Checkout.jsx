@@ -59,7 +59,7 @@ const Checkout = () => {
           <div className="col-md-6 text-center">
             <div className="card">
               <div className="card-body">
-                <h4 className="mb-4">Pay via QR code</h4>
+                <h4 className="mb-4">Pay via QR</h4>
                 {/* Use the QRCodeCanvas component to generate the QR code */}
                 <div className="mb-3">
                   <QRCodeCanvas value={upiURL} size={250} />

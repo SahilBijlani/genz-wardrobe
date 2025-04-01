@@ -23,10 +23,11 @@ import { Toaster } from "react-hot-toast";
 import Profile from "./pages/Profile";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
+
 root.render(
-  <BrowserRouter>
-    <ScrollToTop>
-      <Provider store={store}>
+  <Provider store={store}>  {/* Wrapping the entire app with Redux Provider */}
+    <BrowserRouter>  {/* Wrapping with Router to manage routing */}
+      <ScrollToTop>  {/* Custom scroll-to-top component */}
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/product" element={<Products />} />
@@ -41,8 +42,8 @@ root.render(
           <Route path="/product/*" element={<PageNotFound />} />
           <Route path="/profile" element={<Profile />} /> {/* Profile route */}
         </Routes>
-      </Provider>
-    </ScrollToTop>
-    <Toaster />
-  </BrowserRouter>
+      </ScrollToTop>
+    </BrowserRouter>
+    <Toaster />  {/* Toaster for notifications */}
+  </Provider>
 );
