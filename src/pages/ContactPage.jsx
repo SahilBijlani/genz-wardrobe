@@ -62,16 +62,21 @@ const ContactPage = () => {
   return (
     <>
       <Navbar />
-      <div className="container my-3 py-3">
-        <h1 className="text-center">Contact Us</h1>
+      <div className="container my-3 py-4">
+        <h1 className="text-center mb-4 mt-4">Contact Us</h1>
         <hr />
         
-        <div className="row my-4 h-100">
+        <div className="row my-4 h-120">
           <div className="col-md-6 col-lg-5 col-sm-8 mx-auto">
             {submitted ? (
-              <div className="alert alert-success text-center">
-                ✅ Thank You! Your message has been sent.
-              </div>
+                <div className="d-flex align-items-center mb-4">
+                  <div className="alert alert-success text-center mt-4 mb-4 flex-grow-1">
+                    <h5 className="card-title text-red mt-4 mb-4">✅ Success!</h5>
+                    <p className="card-text mt-4 mb-4">
+                      Your message has been successfully sent. We appreciate your feedback and will get back to you as soon as possible. 
+                    </p>
+                  </div>
+                </div>
             ) : (
               <form onSubmit={handleSubmit}>
                 {error && <p className="alert alert-danger">{error}</p>}
@@ -118,7 +123,7 @@ const ContactPage = () => {
                   />
                 </div>
 
-                <div className="text-center">
+                <div className="text-center mb-4">
                   <button className="my-2 px-4 btn btn-dark" type="submit" disabled={loading}>
                     {loading ? "Sending..." : "Send"}
                   </button>

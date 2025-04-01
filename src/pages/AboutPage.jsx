@@ -22,7 +22,7 @@ const AboutPage = () => {
         </motion.h1>
         <hr />
         <motion.p 
-          className="lead text-center"
+          className="lead text-center mb-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.7, duration: 1 }}
@@ -31,7 +31,7 @@ const AboutPage = () => {
         </motion.p>
 
         <motion.h2 
-          className="text-center py-4"
+          className="text-center py-4 mb-4"
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.9, duration: 0.8 }}
@@ -39,7 +39,7 @@ const AboutPage = () => {
           Our Products
         </motion.h2>
 
-        <div className="row">
+        <div className="row mb-4">
           {[
             { title: "Men's Clothing", img: "https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg?auto=compress&cs=tinysrgb&w=600" },
             { title: "Women's Clothing", img: "https://images.pexels.com/photos/7679720/pexels-photo-7679720.jpeg?auto=compress&cs=tinysrgb&w=600" },
