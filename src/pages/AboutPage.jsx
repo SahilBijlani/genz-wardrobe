@@ -1,61 +1,71 @@
-import React from 'react'
+import React from 'react';
 import { Footer, Navbar } from "../components";
+import { motion } from 'framer-motion';
+
 const AboutPage = () => {
   return (
     <>
       <Navbar />
-      <div className="container my-3 py-3">
-        <h1 className="text-center">About Us</h1>
+      <motion.div 
+        className="container my-3 py-3"
+        initial={{ opacity: 0, y: 50 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+      >
+        <motion.h1 
+          className="text-center"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.5, duration: 0.8 }}
+        >
+          About Us
+        </motion.h1>
         <hr />
-        <p className="lead text-center">
-        GenZ Wardrobe is more than just a fashion brand – it’s a movement that defines the bold, dynamic, and ever-evolving spirit of the new generation. We believe that fashion is an extension of one’s personality, and our mission is to provide trendy, high-quality, and affordable clothing that empowers individuals to express themselves with confidence.
+        <motion.p 
+          className="lead text-center"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.7, duration: 1 }}
+        >
+          GenZ Wardrobe is more than just a fashion brand – it’s a movement that defines the bold, dynamic, and ever-evolving spirit of the new generation. We believe that fashion is an extension of one’s personality, and our mission is to provide trendy, high-quality, and affordable clothing that empowers individuals to express themselves with confidence.
+        </motion.p>
 
-At GenZ Wardrobe, we stay ahead of the curve by curating styles that resonate with the latest fashion trends while ensuring comfort and durability. Whether it’s streetwear, casuals, or statement pieces, our collections are designed to keep you stylish in every season. We take pride in offering a diverse range of outfits that cater to different moods, occasions, and personalities, allowing our customers to embrace their uniqueness.
+        <motion.h2 
+          className="text-center py-4"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.9, duration: 0.8 }}
+        >
+          Our Products
+        </motion.h2>
 
-Sustainability and ethical fashion are at the core of what we do. We are committed to reducing fashion waste by promoting conscious shopping and sourcing materials responsibly. Our vision is to create a wardrobe that not only looks good but also contributes to a better future for fashion and the planet.
-
-GenZ Wardrobe is not just about clothing; it’s about building a community of fashion-forward individuals who dare to be different. Whether you’re looking for everyday essentials or bold statement pieces, we’ve got you covered. Join us in redefining fashion, one outfit at a time.
-        </p>
-
-        <h2 className="text-center py-4">Our Products</h2>
         <div className="row">
-          <div className="col-md-3 col-sm-6 mb-3 px-3">
-            <div className="card h-100">
-              <img className="card-img-top img-fluid" src="https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" height={160} />
-              <div className="card-body">
-                <h5 className="card-title text-center">Mens's Clothing</h5>
-              </div>
+          {[
+            { title: "Men's Clothing", img: "https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg?auto=compress&cs=tinysrgb&w=600" },
+            { title: "Women's Clothing", img: "https://images.pexels.com/photos/7679720/pexels-photo-7679720.jpeg?auto=compress&cs=tinysrgb&w=600" },
+            { title: "Jewelery", img: "https://images.pexels.com/photos/1927259/pexels-photo-1927259.jpeg?auto=compress&cs=tinysrgb&w=600" },
+            { title: "Electronics", img: "https://images.pexels.com/photos/356056/pexels-photo-356056.jpeg?auto=compress&cs=tinysrgb&w=600" }
+          ].map((product, index) => (
+            <div className="col-md-3 col-sm-6 mb-3 px-3" key={index}>
+              <motion.div 
+                className="card h-100"
+                whileHover={{ scale: 1.05 }}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 1 + index * 0.2, duration: 0.5 }}
+              >
+                <img className="card-img-top img-fluid" src={product.img} alt="" height={160} />
+                <div className="card-body">
+                  <h5 className="card-title text-center">{product.title}</h5>
+                </div>
+              </motion.div>
             </div>
-          </div>
-          <div className="col-md-3 col-sm-6 mb-3 px-3">
-            <div className="card h-100">
-              <img className="card-img-top img-fluid" src="https://images.pexels.com/photos/7679720/pexels-photo-7679720.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" height={160} />
-              <div className="card-body">
-                <h5 className="card-title text-center">Women's Clothing</h5>
-              </div>
-            </div>
-          </div>
-          <div className="col-md-3 col-sm-6 mb-3 px-3">
-            <div className="card h-100">
-              <img className="card-img-top img-fluid" src="https://images.pexels.com/photos/1927259/pexels-photo-1927259.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" height={160} />
-              <div className="card-body">
-                <h5 className="card-title text-center">Jewelery</h5>
-              </div>
-            </div>
-          </div>
-          <div className="col-md-3 col-sm-6 mb-3 px-3">
-            <div className="card h-100">
-              <img className="card-img-top img-fluid" src="https://images.pexels.com/photos/356056/pexels-photo-356056.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" height={160} />
-              <div className="card-body">
-                <h5 className="card-title text-center">Electronics</h5>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
-      </div>
+      </motion.div>
       <Footer />
     </>
-  )
-}
+  );
+};
 
-export default AboutPage
+export default AboutPage;
