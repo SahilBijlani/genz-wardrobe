@@ -9,7 +9,7 @@ const Checkout = () => {
 
   const EmptyCart = () => (
     <div className="container text-center py-5">
-      <h4 className="display-5">No item in Cart</h4>
+      <h4 className="display-5">No items in Cart</h4>
       <Link to="/" className="btn btn-outline-dark">
         <i className="fa fa-arrow-left"></i> Continue Shopping
       </Link>
@@ -19,7 +19,7 @@ const Checkout = () => {
   const ShowCheckout = () => {
     let subtotal = state.reduce((acc, item) => acc + item.price * item.qty, 0);
     let shipping = 30.0;
-    let totalAmount = Math.round(subtotal + shipping);
+    let totalAmount = Math.round(subtotal * 80 + shipping);
 
     let upiID = "bijlanisahil511-1@okaxis"; // Replace with your actual UPI ID
     let upiURL = `upi://pay?pa=${upiID}&pn=Sahil Bijlani&am=${totalAmount}&cu=INR`;
@@ -44,23 +44,32 @@ const Checkout = () => {
               <div className="card-body">
                 <ul className="list-group list-group-flush">
                   <li className="list-group-item d-flex justify-content-between">
-                    Products <span>${Math.round(subtotal)}</span>
+                    Products <span>₹{Math.round(subtotal * 80)}</span>
                   </li>
                   <li className="list-group-item d-flex justify-content-between">
-                    Shipping <span>${shipping}</span>
+                    Shipping <span>₹{shipping}</span>
                   </li>
                   <li className="list-group-item d-flex justify-content-between">
-                    <strong>Total</strong> <strong>${totalAmount}</strong>
+                    <strong>Total</strong> <strong>₹{(subtotal * 80 + shipping).toFixed(2)}</strong>
                   </li>
                 </ul>
               </div>
             </div>
           </div>
           <div className="col-md-6 text-center">
-            <h4>Pay via Google Pay</h4>
-            {/* Use the QRCodeCanvas component to generate the QR code */}
-            <QRCodeCanvas value={upiURL} size={250} />
-            <p>Scan the QR Code to complete payment.</p>
+            <div className="card">
+              <div className="card-body">
+                <h4 className="mb-4">Pay via QR code</h4>
+                {/* Use the QRCodeCanvas component to generate the QR code */}
+                <div className="mb-3">
+                  <QRCodeCanvas value={upiURL} size={250} />
+                </div>
+                <p>Scan the QR Code to complete your payment.</p>
+                <small className="text-muted">
+                  If you face any issues, you can also manually use the UPI ID: <strong>{upiID}</strong>
+                </small>
+              </div>
+            </div>
           </div>
         </div>
       </div>
