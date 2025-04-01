@@ -20,7 +20,8 @@ const Products = () => {
   useEffect(() => {
     const getProducts = async () => {
       setLoading(true);
-      const response = await fetch("https://fakestoreapi.com/products/");
+      // Real API URL
+      const response = await fetch("https://fakestoreapi.com/products");  // You can replace this with your actual product API endpoint here
       const jsonData = await response.json();
       setData(jsonData);
       setFilter(jsonData);
@@ -44,7 +45,7 @@ const Products = () => {
   const ShowProducts = () => {
     return (
       <>
-        <div className="buttons text-center py-4">
+        <div className="buttons text-center py-">
           <button className="btn btn-outline-dark m-2" onClick={() => setFilter(data)}>All</button>
           <button className="btn btn-outline-dark m-2" onClick={() => filterProduct("men's clothing")}>Men's Clothing</button>
           <button className="btn btn-outline-dark m-2" onClick={() => filterProduct("women's clothing")}>Women's Clothing</button>
@@ -76,7 +77,8 @@ const Products = () => {
                   <p className="card-text">{product.description.substring(0, 90)}...</p>
                 </div>
                 <ul className="list-group list-group-flush">
-                  <li className="list-group-item lead">$ {product.price}</li>
+                  {/* Multiply price by 80 to convert USD to INR */}
+                  <li className="list-group-item lead">₹ {Math.round(product.price * 80)}</li>
                 </ul>
                 <div className="card-body">
                   <Link to={`/product/${product.id}`} className="btn btn-dark m-1">
