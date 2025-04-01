@@ -12,9 +12,9 @@ const Cart = () => {
     return (
       <div className="container">
         <div className="row">
-          <div className="col-md-12 py-5 bg-light text-center">
-            <h4 className="p-3 display-5">Your Cart is Empty</h4>
-            <Link to="/" className="btn btn-outline-dark mx-4">
+          <div className="col-md-12 py-5 bg-light text-center mt-4 mb-4">
+            <h4 className="p-3 display-5 mb-4">Your Cart is Empty</h4>
+            <Link to="/" className="btn btn-outline-dark mx-4 mb-4">
               <i className="fa fa-arrow-left"></i> Continue Shopping
             </Link>
           </div>
@@ -153,12 +153,12 @@ const Cart = () => {
   return (
     <>
       <Navbar />
-      <div className="container my-3 py-3">
-        <h1 className="text-center">Cart</h1>
+      <div className="container my-3 py-4 mb-4">
+        <h1 className="text-center mb-4 mt-4 mb-4">Cart</h1>
         <hr />
         {state.length > 0 ? <ShowCart /> : <EmptyCart />}
       </div>
-      <br /><br />
+      <br /><br /><br /><br /><br />
       <Footer />
     </>
   );
