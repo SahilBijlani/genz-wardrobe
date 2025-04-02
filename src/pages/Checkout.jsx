@@ -12,6 +12,8 @@ const Checkout = () => {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [eligibleForFreeShipping, setEligibleForFreeShipping] = useState(false);
+  const [showFreeShippingMessage, setShowFreeShippingMessage] = useState(false);
+
 
   const coupons = {
     "WELCOME100": { type: "flat", value: 100 },
@@ -49,8 +51,7 @@ const Checkout = () => {
       return () => clearTimeout(timer);
     }
   }, [error]);
-  
-  
+    
   const applyCoupon = () => {
     if (discount > 0) {
       setError(

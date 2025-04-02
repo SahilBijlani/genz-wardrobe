@@ -34,7 +34,7 @@ const Products = () => {
     const updatedList = data.filter((item) => item.category === cat);
     setFilter(updatedList);
   };
-
+  
   const Loading = () => (
     <div className="col-12 py-5 text-center">
       <Skeleton height={40} width={560} />
