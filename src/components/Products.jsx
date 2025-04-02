@@ -9,19 +9,22 @@ import { motion } from "framer-motion";
 
 const Products = () => {
   const [data, setData] = useState([]);
-  const [filter, setFilter] = useState(data);
+  const [filter, setFilter] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [priceRange, setPriceRange] = useState([0, 100000]); // Range slider [min, max]
+  const [selectedRating, setSelectedRating] = useState(0);
+  const [sortOption, setSortOption] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("all");
+
+
   const dispatch = useDispatch();
-
-  const addProduct = (product) => {
-    dispatch(addCart(product));
-  };
-
+  const addProduct = (product) => dispatch(addCart(product));
+      
   useEffect(() => {
     const getProducts = async () => {
       setLoading(true);
-      // Real API URL
-      const response = await fetch("https://fakestoreapi.com/products");  // You can replace this with your actual product API endpoint here
+      const response = await fetch("https://fakestoreapi.com/products");
       const jsonData = await response.json();
       setData(jsonData);
       setFilter(jsonData);
@@ -30,31 +33,132 @@ const Products = () => {
     getProducts();
   }, []);
 
-  const filterProduct = (cat) => {
-    const updatedList = data.filter((item) => item.category === cat);
-    setFilter(updatedList);
-  };
-  
-  const Loading = () => (
-    <div className="col-12 py-5 text-center">
-      <Skeleton height={40} width={560} />
-      <Skeleton height={300} width={300} />
-    </div>
-  );
+  // Apply filters dynamically
+  useEffect(() => {
+    let filteredProducts = data;
 
-  const ShowProducts = () => {
-    return (
-      <>
-        <div className="buttons text-center py-">
-          <button className="btn btn-outline-dark m-2" onClick={() => setFilter(data)}>All</button>
-          <button className="btn btn-outline-dark m-2" onClick={() => filterProduct("men's clothing")}>Men's Clothing</button>
-          <button className="btn btn-outline-dark m-2" onClick={() => filterProduct("women's clothing")}>Women's Clothing</button>
-          <button className="btn btn-outline-dark m-2" onClick={() => filterProduct("jewelery")}>Jewelry</button>
-          <button className="btn btn-outline-dark m-2" onClick={() => filterProduct("electronics")}>Electronics</button>
+    // Search Filter
+    if (searchTerm) {
+      filteredProducts = filteredProducts.filter(product =>
+        product.title.toLowerCase().includes(searchTerm.toLowerCase())
+      );
+    }
+
+    // Price Filter
+    filteredProducts = filteredProducts.filter(product => {
+      const productPrice = Math.round(product.price * 80); // Converted to ₹
+      return productPrice >= priceRange[0] && productPrice <= priceRange[1];
+    });
+
+    // Rating Filter
+    if (selectedRating > 0) {
+      filteredProducts = filteredProducts.filter(product =>
+        product.rating && product.rating.rate >= selectedRating
+      );
+    }
+
+    if (selectedCategory !== "all") {
+      filteredProducts = filteredProducts.filter(
+        (product) => product.category === selectedCategory
+      );
+    }
+
+    // Sorting
+    if (sortOption === "low-to-high") {
+      filteredProducts = [...filteredProducts].sort((a, b) => a.price - b.price);
+    } else if (sortOption === "high-to-low") {
+      filteredProducts = [...filteredProducts].sort((a, b) => b.price - a.price);
+    }
+
+    setFilter(filteredProducts);
+  }, [searchTerm, priceRange, selectedRating, selectedCategory, sortOption, data]);
+
+  return (
+    <div className="container my-3 py-2">
+      <h2 className="display-5 text-center">Latest Products</h2>
+      <hr />
+
+      {/* Filters Section */}
+      <div className="card shadow-sm p-3 mb-4">
+        <h4 className="mb-3">Filters</h4>
+        <div className="row align-items-center">
+          {/* Search Bar */}
+          <div className="col-md-3">
+          <label className="form-label">Search any product</label>
+            <input
+              type="text"
+              className="form-control"
+              placeholder="Search product..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
+          </div>
+
+          {/* Price Range */}
+          <div className="col-md-3 mt-4">
+            <label className="form-label">Price Range (₹{priceRange[0]} - ₹{priceRange[1]})</label>
+            <input
+              type="range"
+              className="form-range"
+              min="0"
+              max="100000"
+              step="1000"
+              value={priceRange[0]}
+              onChange={(e) => setPriceRange([Number(e.target.value), priceRange[1]])}
+            />
+            <input
+              type="range"
+              className="form-range"
+              min="0"
+              max="100000"
+              step="1000"
+              value={priceRange[1]}
+              onChange={(e) => setPriceRange([priceRange[0], Number(e.target.value)])}
+            />
+          </div>
+          <div className="col-md-3">
+          <label className="form-label">Ratings</label>
+          <select className="form-control" value={selectedRating} onChange={(e) => setSelectedRating(Number(e.target.value))}>
+            <option value="0">All Ratings</option>
+            <option value="4">4+ Stars</option>
+            <option value="3">3+ Stars</option>
+            <option value="2">2+ Stars</option>
+          </select>
         </div>
+        
+          {/* Sorting Options */}
+          <div className="col-md-3">
+          <label className="form-label text-center">Sort By</label>
+            <select
+              className="form-control"
+              value={sortOption}
+              onChange={(e) => setSortOption(e.target.value)}
+            >
+              <option value="">Sort By</option>
+              <option value="low-to-high">Price: Low to High</option>
+              <option value="high-to-low">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+      </div>
 
-        <div className="row">
-          {filter.map((product, index) => (
+      {/* Category Filters */}
+      <div className="buttons text-center py-3">
+        <button className={`btn m-2 ${selectedCategory === "all" ? "btn-dark" : "btn-outline-dark"}`} onClick={() => setSelectedCategory("all")}>All</button>
+        <button className={`btn m-2 ${selectedCategory === "men's clothing" ? "btn-dark" : "btn-outline-dark"}`} onClick={() => setSelectedCategory("men's clothing")}>Men's Clothing</button>
+        <button className={`btn m-2 ${selectedCategory === "women's clothing" ? "btn-dark" : "btn-outline-dark"}`} onClick={() => setSelectedCategory("women's clothing")}>Women's Clothing</button>
+        <button className={`btn m-2 ${selectedCategory === "jewelery" ? "btn-dark" : "btn-outline-dark"}`} onClick={() => setSelectedCategory("jewelery")}>Jewelry</button>
+        <button className={`btn m-2 ${selectedCategory === "electronics" ? "btn-dark" : "btn-outline-dark"}`} onClick={() => setSelectedCategory("electronics")}>Electronics</button>
+      </div>
+
+      
+
+      {/* Display Products */}
+      <div className="row justify-content-center">
+        {loading ? (
+          <Skeleton height={40} width={560} />
+        ) : (
+          filter.map((product, index) => (
             <motion.div
               key={product.id}
               className="col-md-4 col-sm-6 col-xs-8 col-12 mb-4"
@@ -77,16 +181,13 @@ const Products = () => {
                   <p className="card-text">{product.description.substring(0, 90)}...</p>
                 </div>
                 <ul className="list-group list-group-flush">
-                  <li className="list-group-item d-flex justify-content-between align-items-center ml-4 mr-4">
-                    {/* Price */}
-                    <span className="lead ml-4 mr-4">
+                  <li className="list-group-item d-flex justify-content-between align-items-center">
+                    <span className="lead">
                       ₹ {Math.round(product.price * 80)}
                       <small className="text-danger ml-2">(-{Math.floor(Math.random() * 41) + 10}%)</small>
                     </span>
-
-                    {/* Rating */}
                     <p className="lead mb-0">
-                      {product.rating && product.rating.rate} <i className="fa fa-star mr-4 text-warning"></i>
+                      {product.rating && product.rating.rate} <i className="fa fa-star text-warning"></i>
                     </p>
                   </li>
                 </ul>
@@ -106,23 +207,10 @@ const Products = () => {
                 </div>
               </div>
             </motion.div>
-          ))}
-        </div>
-      </>
-    );
-  };
-
-  return (
-    <div className="container my-3 py-3">
-      <div className="row">
-        <div className="col-12">
-          <h2 className="display-5 text-center">Latest Products</h2>
-          <hr />
-        </div>
+          ))
+        )}
       </div>
-      <div className="row justify-content-center">
-        {loading ? <Loading /> : <ShowProducts />}
-      </div>
+      <br /><br /><br /><br /><br />
     </div>
   );
 };
