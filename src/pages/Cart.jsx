@@ -12,9 +12,9 @@ const Cart = () => {
     return (
       <div className="container">
         <div className="row">
-          <div className="col-md-12 py-5 bg-light text-center mt-4 mb-4">
+          <div className="col-md-12 py-5 bg-light text-center mb-4">
             <h4 className="p-3 display-5 mb-4">Your Cart is Empty</h4>
-            <Link to="/" className="btn btn-outline-dark mx-4 mb-4">
+            <Link to="/" className="btn btn-outline-dark mx-4">
               <i className="fa fa-arrow-left"></i> Continue Shopping
             </Link>
           </div>
@@ -111,7 +111,7 @@ const Cart = () => {
                 </div>
               </div>
               <div className="col-md-4">
-                <div className="card mb-4">
+                <div className="card">
                   <div className="card-header py-3 bg-light">
                     <h5 className="mb-0">Order Summary</h5>
                   </div>

@@ -77,8 +77,18 @@ const Products = () => {
                   <p className="card-text">{product.description.substring(0, 90)}...</p>
                 </div>
                 <ul className="list-group list-group-flush">
-                  {/* Multiply price by 80 to convert USD to INR */}
-                  <li className="list-group-item lead">₹ {Math.round(product.price * 80)}</li>
+                  <li className="list-group-item d-flex justify-content-between align-items-center ml-4 mr-4">
+                    {/* Price */}
+                    <span className="lead ml-4 mr-4">
+                      ₹ {Math.round(product.price * 80)}
+                      <small className="text-danger ml-2">(-{Math.floor(Math.random() * 41) + 10}%)</small>
+                    </span>
+
+                    {/* Rating */}
+                    <p className="lead mb-0">
+                      {product.rating && product.rating.rate} <i className="fa fa-star mr-4 text-warning"></i>
+                    </p>
+                  </li>
                 </ul>
                 <div className="card-body">
                   <Link to={`/product/${product.id}`} className="btn btn-dark m-1">
