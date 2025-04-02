@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Footer, Navbar } from "../components";
 import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
@@ -11,6 +11,7 @@ const Checkout = () => {
   const [discountType, setDiscountType] = useState(null);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [eligibleForFreeShipping, setEligibleForFreeShipping] = useState(false);
 
   const coupons = {
     "WELCOME100": { type: "flat", value: 100 },
@@ -20,9 +21,41 @@ const Checkout = () => {
     "NEWUSER20": { type: "flat", value: 20 },
   };
 
+  const subtotal = state.reduce((acc, item) => acc + item.price * item.qty, 0);
+  const shippingThreshold = 5000; 
+  const shipping = subtotal * 80 >= shippingThreshold ? 0 : 30.0; // Fix: Apply free shipping correctly
+  
+  useEffect(() => {
+    setEligibleForFreeShipping(subtotal * 80 >= shippingThreshold);
+  }, [subtotal]);
+  
+  let discountAmount =
+    discountType === "percentage" ? subtotal * 80 * (discount / 100) : discount;
+  
+  let totalAmount = Math.max(
+    Math.round(subtotal * 80 - discountAmount + shipping), 
+    0
+  );
+  useEffect(() => {
+    if (message) {
+      const timer = setTimeout(() => setMessage(""), 2000);
+      return () => clearTimeout(timer);
+    }
+  }, [message]);
+  
+  useEffect(() => {
+    if (error) {
+      const timer = setTimeout(() => setError(""), 2000);
+      return () => clearTimeout(timer);
+    }
+  }, [error]);
+  
+  
   const applyCoupon = () => {
     if (discount > 0) {
-      setError("You cannot use more than one coupon at a time. Please remove the current coupon first.");
+      setError(
+        "You cannot use more than one coupon at a time. Please remove the current coupon first."
+      );
       return;
     }
 
@@ -32,7 +65,7 @@ const Checkout = () => {
       setDiscountType(appliedCoupon.type);
       setMessage(`Hurrah! Coupon code "${coupon.toUpperCase()}" applied successfully!`);
       setError("");
-      setCoupon(""); // Clear the input field after successful application
+      setCoupon("");
     } else {
       setDiscount(0);
       setDiscountType(null);
@@ -47,13 +80,7 @@ const Checkout = () => {
     setMessage("Coupon removed successfully.");
     setError("");
   };
-
-  const subtotal = state.reduce((acc, item) => acc + item.price * item.qty, 0);
-  const shipping = 30.0;
-  let discountAmount =
-    discountType === "percentage" ? subtotal * (discount / 100) : discount;
-  let totalAmount = Math.max(Math.round(subtotal * 80 + shipping - discountAmount), 0);
-
+  
   let upiID = "bijlanisahil511-1@okaxis";
   let upiURL = `upi://pay?pa=${upiID}&pn=Sahil Bijlani&am=${totalAmount}&cu=INR`;
 
@@ -63,9 +90,16 @@ const Checkout = () => {
       <div className="container my-3 py-3">
         <h1 className="text-center">Checkout</h1>
         <hr />
-
         {message && <div className="alert alert-success text-center">{message}</div>}
-
+        {totalAmount >= shippingThreshold ? (
+        <div className="alert alert-success text-center">
+          🎉 Hurrah! Free delivery unlocked!
+        </div>
+      ) : (
+        <div className="alert alert-warning text-center">
+          Add products worth ₹{shippingThreshold - totalAmount} more to unlock FREE DELIVERY!
+        </div>
+      )}
         {state.length ? (
           <div className="container py-3">
             <div className="row my-4">
@@ -75,25 +109,22 @@ const Checkout = () => {
                     <h5>Order Summary</h5>
                   </div>
                   <div className="card-body">
-                    <ul className="list-group list-group-flush">
-                      <li className="list-group-item d-flex justify-content-between">
-                        Products <span>₹{Math.round(subtotal * 80)}</span>
-                      </li>
-                      <li className="list-group-item d-flex justify-content-between">
-                        Shipping <span>₹{shipping}</span>
-                      </li>
-                      {discount > 0 && (
-                        <li className="list-group-item d-flex justify-content-between text-success">
-                          Discount <span>-₹{Math.round(discountAmount)}</span>
-                        </li>
-                      )}
-                      <li className="list-group-item d-flex justify-content-between">
-                        <strong>Total</strong> <strong>₹{totalAmount}</strong>
-                      </li>
-                    </ul>
+                  <ul className="list-group list-group-flush">
+                    <li className="list-group-item d-flex justify-content-between">
+                      Products <span>₹{Math.round(subtotal * 80)}</span>
+                    </li>
+                    <li className="list-group-item d-flex justify-content-between">
+                      Shipping <span>{shipping === 0 ? "Free" : `₹${shipping}`}</span>
+                    </li>
                     {discount > 0 && (
-                      <p className="text-success mt-2">🎉 You saved ₹{Math.round(discountAmount)}!</p>
+                      <li className="list-group-item d-flex justify-content-between text-success">
+                        Discount <span>-₹{Math.round(discountAmount)}</span>
+                      </li>
                     )}
+                    <li className="list-group-item d-flex justify-content-between">
+                      <strong>Total</strong> <strong>₹{totalAmount}</strong>
+                    </li>
+                  </ul>
                     <hr />
                     <div className="mt-3">
                       <input
