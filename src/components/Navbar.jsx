@@ -117,7 +117,7 @@
                 ],
             },
             Premium: {
-                price: "1",
+                price: "129",
                 label: "Premium ₹129 / month *",
                 features: [
                     "✔ Express Delivery (1-2 Days)",
