@@ -136,7 +136,7 @@
             <>
                 <nav className="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm py-3 sticky-top">
                     <div className="container">
-                        <NavLink className="navbar-brand fw-bold fs-4 text-light mr-4" to="/">
+                        <NavLink className="navbar-brand fw-bold fs-4 text-light ml-3" to="/">
                             Genz Wardrobe
                         </NavLink>
                         <button
@@ -162,27 +162,27 @@
                             <div className="d-flex align-items-center">
                             {user ? (
                         <>
-                            <NavLink to="/profile" className="btn btn-outline-light me-2">
-                                <i className="fa fa-user-circle me-1"></i> Profile
+                            <NavLink to="/profile" className="btn btn-outline-light ml-2">
+                                <i className="fa fa-user-circle"></i> Profile
                             </NavLink>
 
-                        <button className="btn btn-warning me-2" onClick={() => setShowPrime(true)}>
+                        <button className="btn btn-warning ml-2" onClick={() => setShowPrime(true)}>
                             <i className="fa fa-star"></i> Join Prime
                         </button>
 
-                        <button className="btn btn-danger me-2" onClick={handleLogout}>
-            <i className="fa fa-sign-out-alt me-1"></i> Logout
+                        <button className="btn btn-danger ml-2" onClick={handleLogout}>
+            <i className="fa fa-sign-out-alt"></i> Logout
         </button>
     </>
 ) : (
     <>
-        <button className="btn btn-warning ml-4" onClick={() => setShowPrime(true)}>
+        <button className="btn btn-warning ml-2" onClick={() => setShowPrime(true)}>
             <i className="fa fa-star"></i> Join Prime
         </button>
-        <NavLink to="/login" className="btn btn-outline-light mr-2 ml-4">
-            <i className="fa fa-sign-in-alt me-1"></i> Login
+        <NavLink to="/login" className="btn btn-outline-light ml-2">
+            <i className="fa fa-sign-in-alt"></i> Login
         </NavLink>
-        <NavLink to="/register" className="btn btn-outline-light mr-2">
+        <NavLink to="/register" className="btn btn-outline-light ml-2">
             <i className="fa fa-user-plus me-1"></i> Register
         </NavLink>
     </>
@@ -191,7 +191,7 @@
 
 
 
-                                <NavLink to="/cart" className="btn btn-outline-light">
+                                <NavLink to="/cart" className="btn btn-outline-light ml-2">
                                     <i className="fa fa-shopping-cart"></i> Cart ({state.length})
                                 </NavLink>
 
@@ -239,86 +239,194 @@
                 )}
 
                     <style>{`
-                    .prime-modal {
-                        position: fixed;
-                        top: 0;
-                        left: 0;
-                        width: 100%;
-                        height: 100%;
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-                        z-index: 1050;
-                        backdrop-filter: blur(5px);
-                    }
-                    .prime-overlay {
-                        position: absolute;
-                        top: 0;
-                        left: 0;
-                        width: 100%;
-                        height: 100%;
-                        background: rgba(0, 0, 0, 0.6);
-                    }
+                    /* Navbar: Ensure padding and spacing are optimized */
+@media (max-width: 768px) {
+    .navbar-nav {
+        text-align: center;
+    }
+    .navbar-toggler {
+        margin-right: 10px;
+    }
+    .d-flex.align-items-center {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .btn {
+        width: 100%; /* Make buttons full-width for easy tapping */
+        margin-bottom: 5px;
+    }
+}
 
-                    .close-btn {
-                    position: absolute;
-                    top: 10px;
-                    right: 15px;
-                    background: none;
-                    border: none;
-                    font-size: 24px;
-                    cursor: pointer;
-                    color: red;
-                    transition: color 0.3s ease;
-                }
+/* Ensure Navbar is Responsive */
+@media (max-width: 768px) {
+    .navbar-nav {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .navbar-toggler {
+        margin-right: 10px;
+    }
+    .d-flex.align-items-center {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .btn {
+        width: 100%; /* Full-width buttons for better tap targets */
+        margin-bottom: 5px;
+    }
+}
 
-                
-                    .prime-container {
-                        position: relative;
-                        background: #fff;
-                        padding: 40px;
-                        border-radius: 15px;
-                        text-align: center;
-                        max-width: 1200px;
-                        max-height: 800px
-                        width: 100%;
-                        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
-                        animation: fadeIn 0.3s ease-in-out;
-                    }
-                    .prime-cards {
-                        display: flex;
-                        justify-content: space-between;
-                        gap: 20px;
-                    }
-                    .prime-card {
-                        flex: 1;
-                        padding: 20px;
-                        border-radius: 12px;
-                        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-                        text-align: center;
-                        cursor: pointer;
-                        transition: transform 0.2s ease-in-out;
-                    }
-                    .prime-card.selected {
-                        border: 2px solid #007bff;
-                        transform: scale(1.05);
-                    }
-                    .qr-code-container {
-                        margin-top: 20px;
-                    }
-                    .qr-code-box {
-                        display: inline-block;
-                        padding: 15px;
-                        border: 2px solid #007bff;
-                        border-radius: 10px;
-                    }
-                    @keyframes fadeIn {
-                        from { opacity: 0; transform: translateY(-10px); }
-                        to { opacity: 1; transform: translateY(0); }
-                    }
+/* Prime Subscription Modal - Mobile View */
+@media (max-width: 768px) {
+    .prime-container {
+        padding: 20px;
+        max-width: 95%;
+        max-height: 90vh;
+        overflow-y: auto; /* Prevent overflow */
+    }
+    .prime-cards {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+    .prime-card {
+        width: 100%;
+        padding: 15px;
+        text-align: center;
+    }
+    .qr-code-box {
+        width: 100%;
+        text-align: center;
+        display: flex;
+        justify-content: center;
+    }
+    .qr-code-box img {
+        max-width: 150px; /* Prevent it from being too big */
+    }
+}
+
+/* Fix QR Code Box for Small Screens */
+@media (max-width: 480px) {
+    .qr-code-box {
+        padding: 10px;
+        border-width: 1px;
+    }
+    .qr-code-box img {
+        width: 120px; /* Resize QR code */
+    }
+}
+
+/* Modal Layout Improvements */
+.prime-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1050;
+    backdrop-filter: blur(5px);
+}
+.prime-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+}
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: red;
+    transition: color 0.3s ease;
+}
+.prime-container {
+    position: relative;
+    background: #fff;
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    max-width: 60%; /* Adjusted for mobile */
+    max-height: 80vh; /* Prevents overflow */
+    width: 100%;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    animation: fadeIn 0.3s ease-in-out;
+    overflow-y: auto; /* Allow scrolling */
+}
+.prime-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+.prime-card {
+    flex: 1;
+    padding: 15px;
+    min-width: 250px;
+    max-width: 300px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out;
+}
+.prime-card.selected {
+    border: 2px solid #007bff;
+    transform: scale(1.05);
+}
+.qr-code-container {
+    margin-top: 20px;
+}
+.qr-code-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    border: 2px solid #007bff;
+    border-radius: 10px;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mobile View Adjustments */
+@media (max-width: 768px) {
+    .prime-container {
+        padding: 20px;
+        max-width: 95%;
+        max-height: 90vh;
+    }
+    .prime-cards {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+    .prime-card {
+        width: 100%;
+    }
+    .close-btn {
+        font-size: 20px;
+        top: 5px;
+        right: 10px;
+    }
+}
+
+
                 `}</style>
             </>
         );
     };
+    
 
     export default Navbar;

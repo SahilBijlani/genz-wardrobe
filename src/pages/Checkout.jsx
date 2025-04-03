@@ -140,7 +140,7 @@ const Checkout = () => {
                         Apply Coupon
                       </button>
                       {discount > 0 && (
-                        <button className="btn btn-danger mt-2 ms-2" onClick={removeCoupon}>
+                        <button className="btn btn-danger mt-2" onClick={removeCoupon}>
                           Remove Coupon
                         </button>
                       )}
