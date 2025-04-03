@@ -62,45 +62,68 @@ const Product = () => {
   };
 
   const ShowProduct = () => {
+    const today = new Date();
+    const storedDate = localStorage.getItem(`deliveryDate-${id}`);
+  
+    let deliveryDate;
+  
+    if (storedDate) {
+      // Use the stored delivery date if available
+      deliveryDate = new Date(storedDate);
+    } else {
+      // Generate a new estimated delivery date (3-5 days from today)
+      deliveryDate = new Date(today);
+      deliveryDate.setDate(today.getDate() + Math.floor(Math.random() * 3) + 3);
+  
+      // Store the calculated date in localStorage
+      localStorage.setItem(`deliveryDate-${id}`, deliveryDate);
+    }
+  
+    const formattedDate = deliveryDate.toLocaleDateString("en-IN", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+    });
+  
     return (
-      <>
-        <div className="container my-5 py-2">
-          <div className="row">
-            <div className="col-md-6 col-sm-12 py-3">
-              <img
-                className="img-fluid"
-                src={product.image}
-                alt={product.title}
-                width="400px"
-                height="400px"
-              />
-            </div>
-            <div className="col-md-6 col-md-6 py-5">
-              <h4 className="text-uppercase text-muted">{product.category}</h4>
-              <h1 className="display-5">{product.title}</h1>
-              <p className="lead">
-                {product.rating && product.rating.rate}{" "}
-                <i className="fa fa-star"></i>
-              </p>
-              {/* Convert the price to INR */}
-              <h3 className="display-6  my-4">₹{(product.price * 80).toFixed(2)}</h3>
-              <p className="lead">{product.description}</p>
-              <button
-                className="btn btn-outline-dark"
-                onClick={() => addProduct(product)}
-              >
-                Add to Cart
-              </button>
-              <Link to="/cart" className="btn btn-dark mx-3">
-                Go to Cart
-              </Link>
-            </div>
+      <div className="container my-5 py-2">
+        <div className="row">
+          <div className="col-md-6 col-sm-12 py-3">
+            <img
+              className="img-fluid"
+              src={product.image}
+              alt={product.title}
+              width="400px"
+              height="400px"
+            />
+          </div>
+          <div className="col-md-6 col-sm-12 py-5">
+            <h4 className="text-uppercase text-muted">{product.category}</h4>
+            <h1 className="display-5">{product.title}</h1>
+            <p className="lead">
+              {product.rating && product.rating.rate} <i className="fa fa-star"></i>
+            </p>
+            <h3 className="display-6 my-4">₹{(product.price * 80).toFixed(2)}</h3>
+            <p className="lead">{product.description}</p>
+  
+            {/* Fastest Delivery By Section */}
+            <p className="text mt-4 mb-4 fs-4">
+              🚚 Fastest Delivery By: <span className=" fs-4 text-success">{formattedDate}</span>
+            </p>
+  
+            <button className="btn btn-outline-dark" onClick={() => addProduct(product)}>
+              Add to Cart
+            </button>
+            <Link to="/cart" className="btn btn-dark mx-3">
+              Go to Cart
+            </Link>
           </div>
         </div>
-      </>
+      </div>
     );
   };
-
+  
+  
   const Loading2 = () => {
     return (
       <>

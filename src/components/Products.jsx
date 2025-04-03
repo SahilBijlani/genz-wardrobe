@@ -182,11 +182,11 @@ const Products = () => {
                 </div>
                 <ul className="list-group list-group-flush">
                   <li className="list-group-item d-flex justify-content-between align-items-center">
-                    <span className="lead">
+                    <span className="lead ml-4">
                       ₹ {Math.round(product.price * 80)}
                       <small className="text-danger ml-2">(-{Math.floor(Math.random() * 41) + 10}%)</small>
                     </span>
-                    <p className="lead mb-0">
+                    <p className="lead mb-0 mr-4">
                       {product.rating && product.rating.rate} <i className="fa fa-star text-warning"></i>
                     </p>
                   </li>
