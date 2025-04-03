@@ -5,15 +5,15 @@ const Home = () => {
   return (
     <>
       <div className="hero border-1 pb-3">
-        <div className="card bg-dark text-white border-0 mx-3">
+        <div className="card bg-light text-white border-0 mx-3">
           <img
-            className="card-img img-fluid"
+            className="card-img img-fluid mt-2"
             src="./assets/main.png.jpg"
             alt="Card"
             style={{ width: "1920px", height: "650px", objectFit: "cover" }}
           />
           <div className="card-img-overlay d-flex align-items-center">
-  <div className="container">
+  <div className="container mt-4">
     <motion.h5
       className="card-title fs-1 text fw-lighter"
       initial={{ opacity: 0, y: -20 }}

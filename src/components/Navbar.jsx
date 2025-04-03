@@ -1,77 +1,324 @@
-import React, { useState, useEffect } from "react";
-import { NavLink } from "react-router-dom";
-import { useSelector } from "react-redux";
-import { auth, onAuthStateChanged, signOut } from "../firebase";
+    import React, { useState, useEffect } from "react";
+    import { NavLink } from "react-router-dom";
+    import { useSelector } from "react-redux";
+    import { QRCodeCanvas } from "qrcode.react"; // ✅ Correct import
+    import { auth, onAuthStateChanged, signOut } from "./firebase";
 
-const Navbar = () => {
-    const state = useSelector((state) => state.handleCart);
-    const [user, setUser] = useState(null);
+    const Navbar = () => {
+        const state = useSelector((state) => state.handleCart);
+        const [user, setUser] = useState(null);
+        const [showPrime, setShowPrime] = useState(false);
+        const [selectedPlan, setSelectedPlan] = useState("Basic");
 
-    useEffect(() => {
-        const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-            setUser(currentUser);
-        });
+        const loadRazorpayScript = () => {
+            return new Promise((resolve) => {
+                if (window.Razorpay) {
+                    resolve(true);
+                    return;
+                }
+        
+                const script = document.createElement("script");
+                script.src = "https://checkout.razorpay.com/v1/checkout.js";
+                script.onload = () => {
+                    resolve(true);
+                };
+                script.onerror = () => {
+                    resolve(false);
+                };
+                document.body.appendChild(script);
+            });
+        };
+        
+        const handlePayment = async () => {
+            const isLoaded = await loadRazorpayScript();
+        
+            if (!isLoaded) {
+                alert("Failed to load Razorpay SDK. Check your internet connection.");
+                return;
+            }
+        
+            const selectedPlanDetails = planDetails[selectedPlan];
+        
+            const options = {
+                key: "rzp_live_fsmqWmR1Y6YrdY",
+                amount: selectedPlanDetails.price * 100,
+                currency: "INR",
+                name: "Genz Wardrobe",
+                description: `Payment for ${selectedPlan} Plan`,
+                handler: function (response) {
+                    alert(`Payment successful! Payment ID: ${response.razorpay_payment_id}`);
+        
+                    // ✅ Store the purchased plan in localStorage
+                    localStorage.setItem("currentPlan", selectedPlan);
+        
+                    // ✅ Update state to reflect the new plan
+                    setSelectedPlan(selectedPlan);
+                    setShowPrime(false); // Close the modal after successful purchase
+                },
+                prefill: {
+                    name: user?.displayName || "John Doe",
+                    email: user?.email || "johndoe@example.com",
+                    contact: user?.phoneNumber || "8080490340",
+                },
+                theme: {
+                    color: "#3399cc",
+                },
+                payment_capture: 1, 
+            };
+        
+            const rzp = new window.Razorpay(options);
+            rzp.open();
+        };
+        
+        
+        useEffect(() => {
+            const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+                setUser(currentUser);
+            });
+        
+            // ✅ Correctly fetch stored plan and force re-render
+            const storedPlan = localStorage.getItem("currentPlan");
+            if (storedPlan) {
+                setSelectedPlan(storedPlan); 
+            } 
+        
+            return () => unsubscribe();
+        }, []);
+        
+        const handleLogout = async () => {
+            await signOut(auth);
+            window.location.reload();
+        };
 
-        return () => unsubscribe();
-    }, []);
+        const handlePlanSelect = (plan) => {
+            setSelectedPlan(plan);
+        };
 
-    const handleLogout = async () => {
-        await signOut(auth);
-        window.location.reload(); // Refresh to update navbar
+        const upiID = "bijlanisahil511-1@okaxis";
+        const planDetails = {
+            Basic: {
+                price: "19",
+                label: "Basic ₹19 / month *",
+                features: [
+                    "✔ Free Standard Shipping",
+                    "✔ Access to Limited Discounts",
+                    "✔ Regular Customer Support"
+                ],
+            },
+            Standard: {
+                price: "99",
+                label: "Standard ₹99 / month *",
+                features: [
+                    "✔ Faster Delivery (2-3 Days)",
+                    "✔ Early Access to Sales",
+                    "✔ Priority Customer Support",
+
+                    "✔ Exclusive Member Discounts"
+                ],
+            },
+            Premium: {
+                price: "1",
+                label: "Premium ₹129 / month *",
+                features: [
+                    "✔ Express Delivery (1-2 Days)",
+                    "✔ Exclusive Members-Only Sales",
+                    "✔ 24/7 Dedicated Customer Support",
+                    "✔ Free Monthly Reward Voucher",
+                    "✔ Birthday & Anniversary Special Offers"
+                ],
+            }
+        };
+        
+
+        const upiLink = `upi://pay?pa=${upiID}&pn=Sahil%20Bijlani&tn=Join%20${selectedPlan}%20Plan&am=${planDetails[selectedPlan].price}&cu=INR`;
+
+        return (
+            <>
+                <nav className="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm py-3 sticky-top">
+                    <div className="container">
+                        <NavLink className="navbar-brand fw-bold fs-4 text-light mr-4" to="/">
+                            Genz Wardrobe
+                        </NavLink>
+                        <button
+                            className="navbar-toggler"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#navbarContent"
+                            aria-controls="navbarContent"
+                            aria-expanded="false"
+                            aria-label="Toggle navigation"
+                        >
+                            <span className="navbar-toggler-icon"></span>
+                        </button>
+
+                        <div className="collapse navbar-collapse" id="navbarContent">
+                            <ul className="navbar-nav mx-auto">
+                                <li className="nav-item ml-4"><NavLink className="nav-link text-light" to="/">Home</NavLink></li>
+                                <li className="nav-item"><NavLink className="nav-link text-light" to="/product">Products</NavLink></li>
+                                <li className="nav-item"><NavLink className="nav-link text-light" to="/about">About</NavLink></li>
+                                <li className="nav-item"><NavLink className="nav-link text-light" to="/contact">Contact</NavLink></li>
+                            </ul>
+
+                            <div className="d-flex align-items-center">
+                            {user ? (
+                        <>
+                            <NavLink to="/profile" className="btn btn-outline-light me-2">
+                                <i className="fa fa-user-circle me-1"></i> Profile
+                            </NavLink>
+
+                        <button className="btn btn-warning me-2" onClick={() => setShowPrime(true)}>
+                            <i className="fa fa-star"></i> Join Prime
+                        </button>
+
+                        <button className="btn btn-danger me-2" onClick={handleLogout}>
+            <i className="fa fa-sign-out-alt me-1"></i> Logout
+        </button>
+    </>
+) : (
+    <>
+        <button className="btn btn-warning ml-4" onClick={() => setShowPrime(true)}>
+            <i className="fa fa-star"></i> Join Prime
+        </button>
+        <NavLink to="/login" className="btn btn-outline-light mr-2 ml-4">
+            <i className="fa fa-sign-in-alt me-1"></i> Login
+        </NavLink>
+        <NavLink to="/register" className="btn btn-outline-light mr-2">
+            <i className="fa fa-user-plus me-1"></i> Register
+        </NavLink>
+    </>
+)}
+
+
+
+
+                                <NavLink to="/cart" className="btn btn-outline-light">
+                                    <i className="fa fa-shopping-cart"></i> Cart ({state.length})
+                                </NavLink>
+
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+
+                {showPrime && (
+                    <div className="prime-modal">
+                        <div className="prime-overlay" onClick={() => setShowPrime(false)}></div>
+                        <div className="prime-container">
+                            {/* Close button at top-right corner */}
+                            <button className="close-btn" onClick={() => setShowPrime(false)}>✖</button>
+
+                            <h2 className="text-center mb-4">Upgrade to Prime</h2>
+                            <div className="prime-cards">
+                                {["Basic", "Standard", "Premium"].map((plan, index) => (
+                                    <div key={index} className={`prime-card ${plan.toLowerCase()} ${selectedPlan === plan ? "selected" : ""}`} onClick={() => handlePlanSelect(plan)}>
+                                        <h3>{plan}</h3>
+                                        {planDetails[plan].features.map((feature, idx) => (
+                                            <p key={idx}>{feature}</p>
+                                        ))}
+                                        <button 
+                                            className={`btn ${plan === "Basic" ? "btn-secondary disabled" : "btn-primary"}`} 
+                                            onClick={() => plan !== "Basic" && handlePayment(plan)}
+                                        >
+                                            {planDetails[plan].label}
+                                        </button>
+                                    </div>
+                                ))}
+                            </div>
+
+                            {selectedPlan !== "Basic" && (
+                                <div className="qr-code-container d-none">
+                                    <h5>Scan to Join {selectedPlan}</h5>
+                                    <div className="qr-code-box">
+                                        <QRCodeCanvas value={upiLink} size={180} />
+                                        <p className="mt-2">or <a href={upiLink} className="text-primary" target="_blank" rel="noopener noreferrer">Click to Pay</a></p>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                )}
+
+                    <style>{`
+                    .prime-modal {
+                        position: fixed;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        z-index: 1050;
+                        backdrop-filter: blur(5px);
+                    }
+                    .prime-overlay {
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        background: rgba(0, 0, 0, 0.6);
+                    }
+
+                    .close-btn {
+                    position: absolute;
+                    top: 10px;
+                    right: 15px;
+                    background: none;
+                    border: none;
+                    font-size: 24px;
+                    cursor: pointer;
+                    color: red;
+                    transition: color 0.3s ease;
+                }
+
+                
+                    .prime-container {
+                        position: relative;
+                        background: #fff;
+                        padding: 40px;
+                        border-radius: 15px;
+                        text-align: center;
+                        max-width: 1200px;
+                        max-height: 800px
+                        width: 100%;
+                        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+                        animation: fadeIn 0.3s ease-in-out;
+                    }
+                    .prime-cards {
+                        display: flex;
+                        justify-content: space-between;
+                        gap: 20px;
+                    }
+                    .prime-card {
+                        flex: 1;
+                        padding: 20px;
+                        border-radius: 12px;
+                        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+                        text-align: center;
+                        cursor: pointer;
+                        transition: transform 0.2s ease-in-out;
+                    }
+                    .prime-card.selected {
+                        border: 2px solid #007bff;
+                        transform: scale(1.05);
+                    }
+                    .qr-code-container {
+                        margin-top: 20px;
+                    }
+                    .qr-code-box {
+                        display: inline-block;
+                        padding: 15px;
+                        border: 2px solid #007bff;
+                        border-radius: 10px;
+                    }
+                    @keyframes fadeIn {
+                        from { opacity: 0; transform: translateY(-10px); }
+                        to { opacity: 1; transform: translateY(0); }
+                    }
+                `}</style>
+            </>
+        );
     };
 
-    return (
-        <nav className="navbar navbar-expand-lg navbar-light bg-light py-3 sticky-top">
-            <div className="container">
-                <NavLink className="navbar-brand fw-bold fs-4 px-2" to="/"> Genz Wardrobe</NavLink>
-                <button className="navbar-toggler mx-2" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                    <span className="navbar-toggler-icon"></span>
-                </button>
-
-                <div className="collapse navbar-collapse" id="navbarSupportedContent">
-                    <ul className="navbar-nav m-auto my-2 text-center">
-                        <li className="nav-item">
-                            <NavLink className="nav-link" to="/">Home </NavLink>
-                        </li>
-                        <li className="nav-item">
-                            <NavLink className="nav-link" to="/product">Products</NavLink>
-                        </li>
-                        <li className="nav-item">
-                            <NavLink className="nav-link" to="/about">About</NavLink>
-                        </li>
-                        <li className="nav-item">
-                            <NavLink className="nav-link" to="/contact">Contact</NavLink>
-                        </li>
-                    </ul>
-
-                    <div className="buttons text-center">
-                        {user ? (
-                            <>
-                                <NavLink to="/profile" className="btn btn-outline-dark m-2">
-                                    <i className="fa fa-user-circle mr-1"></i> Profile
-                                </NavLink>
-                                <button className="btn btn-danger m-2" onClick={handleLogout}>
-                                    <i className="fa fa-sign-out-alt mr-1"></i> Logout
-                                </button>
-                            </>
-                        ) : (
-                            <>
-                                <NavLink to="/login" className="btn btn-outline-dark m-2">
-                                    <i className="fa fa-sign-in-alt mr-1"></i> Login
-                                </NavLink>
-                                <NavLink to="/register" className="btn btn-outline-dark m-2">
-                                    <i className="fa fa-user-plus mr-1"></i> Register
-                                </NavLink>
-                            </>
-                        )}
-                        <NavLink to="/cart" className="btn btn-outline-dark m-2">
-                            <i className="fa fa-cart-shopping mr-1"></i> Cart ({state.length})
-                        </NavLink>
-                    </div>
-                </div>
-            </div>
-        </nav>
-    );
-};
-
-export default Navbar;
+    export default Navbar;
