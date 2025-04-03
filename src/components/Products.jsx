@@ -83,7 +83,7 @@ const Products = () => {
         <h4 className="mb-3">Filters</h4>
         <div className="row align-items-center">
           {/* Search Bar */}
-          <div className="col-md-3">
+          <div className="col-md-3 mt-3">
           <label className="form-label">Search any product</label>
             <input
               type="text"
@@ -116,7 +116,7 @@ const Products = () => {
               onChange={(e) => setPriceRange([priceRange[0], Number(e.target.value)])}
             />
           </div>
-          <div className="col-md-3">
+          <div className="col-md-3 mt-3">
           <label className="form-label">Ratings</label>
           <select className="form-control" value={selectedRating} onChange={(e) => setSelectedRating(Number(e.target.value))}>
             <option value="0">All Ratings</option>
@@ -128,7 +128,7 @@ const Products = () => {
         
           {/* Sorting Options */}
           <div className="col-md-3">
-          <label className="form-label text-center">Sort By</label>
+          <label className="form-label text-center mt-3">Sort</label>
             <select
               className="form-control"
               value={sortOption}
