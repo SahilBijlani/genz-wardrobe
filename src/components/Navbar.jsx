@@ -153,7 +153,7 @@
 
                         <div className="collapse navbar-collapse" id="navbarContent">
                             <ul className="navbar-nav mx-auto">
-                                <li className="nav-item ml-4"><NavLink className="nav-link text-light" to="/">Home</NavLink></li>
+                                <li className="nav-item"><NavLink className="nav-link text-light" to="/">Home</NavLink></li>
                                 <li className="nav-item"><NavLink className="nav-link text-light" to="/product">Products</NavLink></li>
                                 <li className="nav-item"><NavLink className="nav-link text-light" to="/about">About</NavLink></li>
                                 <li className="nav-item"><NavLink className="nav-link text-light" to="/contact">Contact</NavLink></li>
