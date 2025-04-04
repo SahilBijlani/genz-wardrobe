@@ -1,5 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
+import AIChat from "./AIChat";
 
 const Home = () => {
   return (
@@ -37,7 +38,9 @@ const Home = () => {
 </div>
         </div>
       </div>
+      <AIChat />
     </>
+    
   );
 };
 
