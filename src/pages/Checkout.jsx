@@ -12,7 +12,6 @@ const Checkout = () => {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [eligibleForFreeShipping, setEligibleForFreeShipping] = useState(false);
-  const [showFreeShippingMessage, setShowFreeShippingMessage] = useState(false);
 
 
   const coupons = {
@@ -24,7 +23,7 @@ const Checkout = () => {
   };
 
   const subtotal = state.reduce((acc, item) => acc + item.price * item.qty, 0);
-  const shippingThreshold = 5000; 
+  const shippingThreshold = 5030; 
   const shipping = subtotal * 80 >= shippingThreshold ? 0 : 30.0; // Fix: Apply free shipping correctly
   
   useEffect(() => {
@@ -174,6 +173,8 @@ const Checkout = () => {
           </div>
         )}
       </div>
+      <br /><br /><br /><br /><br /><br />
+      <br /><br /><br /><br />
       <Footer />
     </>
   );
