@@ -26,7 +26,7 @@ const AIChat = () => {
 
     try {
       setIsStreaming(true);
-      const response = await fetch("http://localhost:11434/api/chat", {
+      const response = await fetch("https://jelly-alder-account.glitch.me/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
