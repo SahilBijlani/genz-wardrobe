@@ -15,6 +15,8 @@ const Product = () => {
   const [loading2, setLoading2] = useState(false);
 
   const dispatch = useDispatch();
+  const [buyersCount, setBuyersCount] = useState("");
+
 
   const addProduct = (product) => {
     dispatch(addCart(product));
@@ -24,9 +26,20 @@ const Product = () => {
     const getProduct = async () => {
       setLoading(true);
       setLoading2(true);
+      
       const response = await fetch(`https://fakestoreapi.com/products/${id}`);
       const data = await response.json();
       setProduct(data);
+      const storedBuyers = localStorage.getItem(`buyersCount-${data.id}`);
+
+      if (storedBuyers) {
+      setBuyersCount(storedBuyers);
+    } else {
+      const randomBuyers = (Math.random() * 49 + 1).toFixed(1) + "K+";
+      localStorage.setItem(`buyersCount-${data.id}`, randomBuyers);
+      setBuyersCount(randomBuyers);
+}
+
       setLoading(false);
       const response2 = await fetch(
         `https://fakestoreapi.com/products/category/${data.category}`
@@ -86,25 +99,26 @@ const Product = () => {
     });
   
     return (
-      <div className="container my-5 py-2">
+      <div className="containermt-4">
         <div className="row">
           <div className="col-md-6 col-sm-12 py-3">
             <img
-              className="img-fluid"
+              className="img-fluid ml-5"
               src={product.image}
               alt={product.title}
               width="400px"
               height="400px"
             />
           </div>
-          <div className="col-md-6 col-sm-12 py-5">
-            <h4 className="text-uppercase text-muted">{product.category}</h4>
-            <h1 className="display-5">{product.title}</h1>
-            <p className="lead">
+          <div className="col-md-6 col-sm-12">
+            <h4 className="text-uppercase text-muted ml-2 mt-4">{product.category}</h4>
+            <h1 className="display-5 ml-2">{product.title}</h1>
+            <p className="lead ml-2">
               {product.rating && product.rating.rate} <i className="fa fa-star"></i>
             </p>
-            <h3 className="display-6 my-4">₹{(product.price * 80).toFixed(2)}</h3>
-            <p className="lead">{product.description}</p>
+            <p className="text-muted fs-5 mb-1 ml-2">{buyersCount} bought in past month</p>
+            <h3 className="display-6 my-4 ml-2">₹{(product.price * 80).toFixed(2)}</h3>
+            <p className="lead ml-2">{product.description}</p>
   
             {/* Fastest Delivery By Section */}
             <p className="text mt-4 mb-4 fs-4">
@@ -114,7 +128,7 @@ const Product = () => {
             <button className="btn btn-outline-dark" onClick={() => addProduct(product)}>
               Add to Cart
             </button>
-            <Link to="/cart" className="btn btn-dark mx-3">
+            <Link to="/cart" className="btn btn-dark">
               Go to Cart
             </Link>
           </div>

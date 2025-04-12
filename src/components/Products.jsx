@@ -26,13 +26,30 @@ const Products = () => {
       setLoading(true);
       const response = await fetch("https://fakestoreapi.com/products");
       const jsonData = await response.json();
-      setData(jsonData);
-      setFilter(jsonData);
+  
+      // Try getting stored stocks from localStorage
+      const storedStock = JSON.parse(localStorage.getItem("productStocks")) || {};
+  
+      const withStock = jsonData.map(product => {
+        const stock = storedStock[product.id] ?? Math.floor(Math.random() * 50) + 1;
+        storedStock[product.id] = stock; // Ensure it's saved for future
+  
+        return {
+          ...product,
+          stock,
+        };
+      });
+  
+      // Save updated stock to localStorage
+      localStorage.setItem("productStocks", JSON.stringify(storedStock));
+  
+      setData(withStock);
+      setFilter(withStock);
       setLoading(false);
     };
     getProducts();
   }, []);
-
+  
   // Apply filters dynamically
   useEffect(() => {
     let filteredProducts = data;
@@ -169,7 +186,7 @@ const Products = () => {
             >
               <div className="card text-center h-100">
                 <motion.img
-                  className="card-img-top p-3"
+                  className="card-img-top p-3 "
                   src={product.image}
                   alt="Card"
                   height={300}
@@ -181,16 +198,19 @@ const Products = () => {
                   <p className="card-text">{product.description.substring(0, 90)}...</p>
                 </div>
                 <ul className="list-group list-group-flush">
-                  <li className="list-group-item d-flex justify-content-between align-items-center">
-                    <span className="lead ml-4">
-                      ₹ {Math.round(product.price * 80)}
-                      <small className="text-danger ml-2">(-{Math.floor(Math.random() * 41) + 10}%)</small>
-                    </span>
-                    <p className="lead mb-0 mr-4">
-                      {product.rating && product.rating.rate} <i className="fa fa-star text-warning"></i>
-                    </p>
-                  </li>
-                </ul>
+                    <li className="list-group-item d-flex justify-content-between align-items-center">
+                      <span className="lead ml-4">
+                        ₹ {Math.round(product.price * 80)}
+                        <small className="text-danger ml-2">
+                          (-{Math.floor(Math.random() * 41) + 10}%)
+                        </small>
+                      </span>
+                      <p className="lead mb-0">
+                        {product.rating && product.rating.rate} <i className="fa fa-star text-warning"></i>
+                      </p>
+                      <span className="text-danger fw-semibold">In Stock: {product.stock}</span>
+                    </li>
+                    </ul>
                 <div className="card-body">
                   <Link to={`/product/${product.id}`} className="btn btn-dark m-1">
                     Buy Now
