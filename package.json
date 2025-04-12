@@ -17,6 +17,7 @@
     "firebase": "^11.5.0",
     "font-awesome": "^4.7.0",
     "framer-motion": "^12.6.2",
+    "node-fetch": "^3.3.2",
     "qrcode.react": "^4.2.0",
     "razorpay": "^2.9.6",
     "react": "^19.1.0",

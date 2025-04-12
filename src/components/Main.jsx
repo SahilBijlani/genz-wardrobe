@@ -8,7 +8,7 @@ const Home = () => {
       <div className="hero border-1 pb-3">
         <div className="card bg-light text-white border-0 mx-3">
           <img
-            className="card-img img-fluid mt-2"
+            className="card-img img-fluid mt-3 ml-2"
             src="./assets/main.png.jpg"
             alt="Card"
             style={{ width: "1920px", height: "650px", objectFit: "cover" }}
