@@ -11,17 +11,42 @@ const Login = () => {
   const [error, setError] = useState("");
   const navigate = useNavigate();
 
+  const [emailError, setEmailError] = useState("");
+  const [passwordError, setPasswordError] = useState("");
+
+
   const handleLogin = async (e) => {
     e.preventDefault();
+  
+    // Clear previous errors
+    setEmailError("");
+    setPasswordError("");
     setError("");
-
+  
     try {
+      // Attempt to sign in with Firebase authentication
       await signInWithEmailAndPassword(auth, email, password);
-      navigate("/"); // Redirect to home page after login
+      navigate("/"); // Redirect on successful login
     } catch (error) {
-      setError(error.message);
+      const errorCode = error.code;
+  
+      // Handle specific Firebase errors
+      if (errorCode === "auth/user-not-found") {
+        setEmailError("No user found with this email.");
+      } else if (errorCode === "auth/invalid-email") {
+        setEmailError("Please enter a valid email address.");
+      } else if (errorCode === "auth/wrong-password") {
+        setPasswordError("Incorrect password.");
+      } else {
+        // Only set the general error if no specific error is set
+        if (!emailError && !passwordError) {
+          setError("Login failed. Try again.");
+        }
+      }
     }
   };
+  
+  
 
   return (
     <>

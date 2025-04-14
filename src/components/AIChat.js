@@ -1,156 +1,92 @@
-import React, { useState, useEffect, useRef } from "react";
-import axios from "axios";
+import axios from 'axios';
+import { useState } from 'react';
 
-const AIChat = () => {
-  const [showChat, setShowChat] = useState(false);
-  const [messages, setMessages] = useState([]);
-  const [userInput, setUserInput] = useState("");
-  const [isStreaming, setIsStreaming] = useState(false);
-  const chatRef = useRef(null);
+function AIChat() {
+  const [message, setMessage] = useState(''); // Stores the current message from the input field
+  const [chatHistory, setChatHistory] = useState([]); // Stores the entire conversation history
 
-  const toggleChat = () => setShowChat(!showChat);
-
-  useEffect(() => {
-    // Auto-scroll to the bottom when a message is added
-    if (chatRef.current) {
-      chatRef.current.scrollTop = chatRef.current.scrollHeight;
-    }
-  }, [messages]);
-
-  const sendMessage = async () => {
-    if (!userInput.trim()) return;
-
-    const newMessage = { sender: "user", text: userInput };
-    setMessages((prev) => [...prev, newMessage]);
-    setUserInput("");
-
+  // Function to send the message and get the answer from the server
+  const sendMessage = async (message) => {
     try {
-      setIsStreaming(true);
-      const response = await fetch("https://jelly-alder-account.glitch.me/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          model: "mistral",
-          messages: [...messages, newMessage].map((msg) => ({
-            role: msg.sender === "user" ? "user" : "assistant",
-            content: msg.text,
-          })),
-          stream: true,
-        }),
+      console.log('Sending message:', message);
+  
+      const response = await axios.post('http://127.0.0.1:11434/api/chat', {
+        prompt: message,
+        model: 'llama3',
       });
-
-      const reader = response.body.getReader();
-      let aiText = "";
-      const decoder = new TextDecoder("utf-8");
-
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-
-        const chunk = decoder.decode(value);
-        const lines = chunk.split("\n").filter(Boolean);
-
-        for (let line of lines) {
-          if (line === "[DONE]") continue;
-
-          const json = JSON.parse(line);
-          const token = json.message?.content || "";
-          aiText += token;
-
-          setMessages((prev) => {
-            const last = prev[prev.length - 1];
-            if (last?.sender === "ai") {
-              const updated = [...prev];
-              updated[updated.length - 1].text = aiText;
-              return updated;
-            } else {
-              return [...prev, { sender: "ai", text: token }];
-            }
-          });
-        }
+  
+      console.log('Response received:', response.data);
+  
+      // Check for content in the response
+      if (response.data && response.data.message && response.data.message.content) {
+        return response.data.message.content;
+      } else {
+        console.error('No valid content in response:', response.data);
+        return 'Sorry, I couldn\'t generate a response.';
       }
-    } catch (err) {
-      console.error("Streaming error:", err);
-      setMessages((prev) => [
-        ...prev,
-        { sender: "ai", text: "Something went wrong while streaming." },
-      ]);
-    } finally {
-      setIsStreaming(false);
+    } catch (error) {
+      console.error('Error during message sending:', error);
+      if (error.response) {
+        console.error('Error response:', error.response.data);
+      }
+      return 'Error in response';
+    }
+  };
+  
+  
+    // Function to handle when the user presses the Enter key
+  const onKeyDown = async (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault(); // Prevent the default enter behavior (new line in input)
+      
+      // Create the new message object for the user
+      const newMessage = {
+        role: 'user',
+        content: message,
+      };
+
+      // Update the chat history with the user's message
+      setChatHistory((prevMessages) => [...prevMessages, newMessage]);
+
+      // Reset the message input field
+      setMessage('');
+
+      try {
+        // Get the response from the server
+        const answer = await sendMessage(message);
+        
+        // Add the assistant's response to the chat history
+        setChatHistory((prevMessages) => [
+          ...prevMessages,
+          { role: 'assistant', content: answer }
+        ]);
+      } catch (error) {
+        console.error('Error sending message:', error);
+      }
     }
   };
 
   return (
-    <>
-      <button
-        onClick={toggleChat}
-        className="btn btn-dark position-fixed bottom-0 end-0 m-4 rounded-circle shadow-lg"
-        style={{ width: "60px", height: "60px", zIndex: 9999 }}
-      >
-        🤖
-      </button>
-
-      {showChat && (
-        <div
-          className="chatbox bg-light border rounded-4 shadow-lg position-fixed bottom-0 end-0 m-4 d-flex flex-column"
-          style={{ width: "400px", height: "500px", zIndex: 9998 }}
-        >
-          <div className="p-3 bg-dark text-white d-flex justify-content-between align-items-center rounded-top-4">
-            <strong>Genz Wardrobe AI Assistant</strong>
-            <button
-              className="btn-close btn-close-white"
-              onClick={toggleChat}
-            ></button>
+    <div>
+      {/* Render chat history */}
+      <div>
+        {chatHistory.map((msg, index) => (
+          <div key={index} className={msg.role}>
+            <strong>{msg.role === 'user' ? 'You' : 'Assistant'}:</strong> {msg.content}
           </div>
+        ))}
+      </div>
 
-          <div
-            className="flex-grow-1 overflow-auto p-3"
-            ref={chatRef}
-            style={{ fontSize: "0.95rem", backgroundColor: "#f8f9fa" }}
-          >
-            {messages.map((msg, idx) => (
-              <div
-                key={idx}
-                className={`mb-2 d-flex ${
-                  msg.sender === "user" ? "justify-content-end" : "justify-content-start"
-                }`}
-              >
-                <div
-                  className={`p-2 rounded-3 ${
-                    msg.sender === "user"
-                      ? "bg-primary text-white"
-                      : "bg-secondary text-white"
-                  }`}
-                  style={{ maxWidth: "75%" }}
-                >
-                  {msg.text}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="p-3 border-top d-flex align-items-center">
-            <input
-              type="text"
-              className="form-control rounded-pill"
-              value={userInput}
-              onChange={(e) => setUserInput(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && sendMessage()}
-              placeholder="Type your message..."
-              disabled={isStreaming}
-            />
-            <button
-              className="btn btn-primary ms-2 rounded-pill"
-              onClick={sendMessage}
-              disabled={isStreaming}
-            >
-              {isStreaming ? "..." : "Send"}
-            </button>
-          </div>
-        </div>
-      )}
-    </>
+      {/* Input field for new message */}
+      <input
+        type="text"
+        value={message}
+        onChange={(e) => setMessage(e.target.value)}
+        onKeyDown={onKeyDown}
+        placeholder="Type a message"
+      />
+    </div>
   );
-};
+}
 
 export default AIChat;
