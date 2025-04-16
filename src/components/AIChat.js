@@ -134,7 +134,7 @@ function AIChat() {
               borderTopRightRadius: '16px',
             }}
           >
-            Ask AI Assistant
+            Ask Our AI Assistant
           </div>
 
           {/* Chat History */}
