@@ -76,28 +76,42 @@ const Product = () => {
 
   const ShowProduct = () => {
     const today = new Date();
-    const storedDate = localStorage.getItem(`deliveryDate-${id}`);
+const storedDate = localStorage.getItem(`deliveryDate-${id}`);
+
+let deliveryDate;
+
+if (storedDate) {
+  // Use the stored delivery date if available
+  deliveryDate = new Date(storedDate);
+} else {
+  // Generate a new estimated delivery date (3-5 days from today)
+  deliveryDate = new Date(today);
+  let randomDays = Math.floor(Math.random() * 3) + 3; // This will generate a random number between 3 and 5
   
-    let deliveryDate;
+  // Ensure that the new delivery date is always in the future
+  deliveryDate.setDate(today.getDate() + randomDays);
+
+  // Store the calculated date in localStorage
+  localStorage.setItem(`deliveryDate-${id}`, deliveryDate.toISOString());
+}
+
+// Ensure the delivery date is in the future
+if (deliveryDate <= today) {
+  // If the generated date is not in the future, adjust it
+  deliveryDate.setDate(today.getDate() + 3); // Add 3 days (minimum) to ensure it's in the future
+}
+
+// Format the date to a readable format
+const formattedDate = deliveryDate.toLocaleDateString("en-IN", {
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+});
+
+console.log(formattedDate); // Output the formatted future delivery date
+
   
-    if (storedDate) {
-      // Use the stored delivery date if available
-      deliveryDate = new Date(storedDate);
-    } else {
-      // Generate a new estimated delivery date (3-5 days from today)
-      deliveryDate = new Date(today);
-      deliveryDate.setDate(today.getDate() + Math.floor(Math.random() * 3) + 3);
-  
-      // Store the calculated date in localStorage
-      localStorage.setItem(`deliveryDate-${id}`, deliveryDate);
-    }
-  
-    const formattedDate = deliveryDate.toLocaleDateString("en-IN", {
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-    });
-  
+    
     return (
       <div className="containermt-4">
         <div className="row">

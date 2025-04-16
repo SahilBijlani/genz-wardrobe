@@ -23,7 +23,6 @@ import {
 import ScrollToTop from "./components/ScrollToTop";
 import { Toaster } from "react-hot-toast";
 import Profile from "./pages/Profile";
-import ProtectedRoute from "./components/ProtectedRoute";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
@@ -43,17 +42,17 @@ root.render(
   <Route
     path="/checkout"
     element={
-      <ProtectedRoute>
+      
         <Checkout />
-      </ProtectedRoute>
+      
     }
   />
   <Route
     path="/profile"
     element={
-      <ProtectedRoute>
+      
         <Profile />
-      </ProtectedRoute>
+      
     }
   />
   <Route path="*" element={<PageNotFound />} />
