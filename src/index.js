@@ -7,7 +7,6 @@ import { Provider } from "react-redux";
 import store from "./redux/store";
 import "bootstrap/dist/js/bootstrap.bundle.min";
 
-
 import {
   Home,
   Product,
@@ -24,43 +23,43 @@ import ScrollToTop from "./components/ScrollToTop";
 import { Toaster } from "react-hot-toast";
 import Profile from "./pages/Profile";
 
+// ✅ Import Dashboard and ProtectedRoute
+import Dashboard from "./pages/admin/Dashboard";
+import ProtectedRoute from "./components/ProtectedRoute";
+
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
 root.render(
-  <Provider store={store}>  {/* Wrapping the entire app with Redux Provider */}
-    <BrowserRouter>  {/* Wrapping with Router to manage routing */}
-      <ScrollToTop>  {/* Custom scroll-to-top component */}
-      <Routes>
-  <Route path="/" element={<Home />} />
-  <Route path="/product" element={<Products />} />
-  <Route path="/product/:id" element={<Product />} />
-  <Route path="/about" element={<AboutPage />} />
-  <Route path="/contact" element={<ContactPage />} />
-  <Route path="/cart" element={<Cart />} />
-  <Route path="/login" element={<Login />} />
-  <Route path="/register" element={<Register />} />
-  <Route
-    path="/checkout"
-    element={
-      
-        <Checkout />
-      
-    }
-  />
-  <Route
-    path="/profile"
-    element={
-      
-        <Profile />
-      
-    }
-  />
-  <Route path="*" element={<PageNotFound />} />
-  <Route path="/product/*" element={<PageNotFound />} />
-</Routes>
+  <Provider store={store}>
+    <BrowserRouter>
+      <ScrollToTop>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/product" element={<Products />} />
+          <Route path="/product/:id" element={<Product />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/profile" element={<Profile />} />
 
+          {/* ✅ ADMIN DASHBOARD PROTECTED ROUTE */}
+          <Route
+            path="/admin/dashboard"
+            element={
+              <ProtectedRoute>
+                <Dashboard />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route path="/product/*" element={<PageNotFound />} />
+          <Route path="*" element={<PageNotFound />} />
+        </Routes>
       </ScrollToTop>
     </BrowserRouter>
-    <Toaster />  {/* Toaster for notifications */}
+    <Toaster />
   </Provider>
 );
