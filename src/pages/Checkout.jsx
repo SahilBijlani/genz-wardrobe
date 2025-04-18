@@ -4,6 +4,15 @@ import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import { QRCodeCanvas } from "qrcode.react";
 
+// Spinning Wheel Component
+const SpinningWheel = () => {
+  return (
+    <div className="spinning-wheel-container">
+      <div className="spinning-wheel"></div>
+    </div>
+  );
+};
+
 const Checkout = () => {
   const state = useSelector((state) => state.handleCart);
   const [coupon, setCoupon] = useState("");
@@ -12,7 +21,7 @@ const Checkout = () => {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [eligibleForFreeShipping, setEligibleForFreeShipping] = useState(false);
-
+  const [loading, setLoading] = useState(false);  // Loading state to control spinner visibility
 
   const coupons = {
     "WELCOME100": { type: "flat", value: 100 },
@@ -24,7 +33,7 @@ const Checkout = () => {
 
   const subtotal = state.reduce((acc, item) => acc + item.price * item.qty, 0);
   const shippingThreshold = 5030; 
-  const shipping = subtotal * 80 >= shippingThreshold ? 0 : 30.0; // Fix: Apply free shipping correctly
+  const shipping = subtotal * 80 >= shippingThreshold ? 0 : 30.0;
   
   useEffect(() => {
     setEligibleForFreeShipping(subtotal * 80 >= shippingThreshold);
@@ -37,6 +46,7 @@ const Checkout = () => {
     Math.round(subtotal * 80 - discountAmount + shipping), 
     0
   );
+  
   useEffect(() => {
     if (message) {
       const timer = setTimeout(() => setMessage(""), 2000);
@@ -102,6 +112,8 @@ const Checkout = () => {
       )}
         {state.length ? (
           <div className="container py-3">
+            {/* Add loading spinner if still loading */}
+            {loading ? <SpinningWheel /> : (
             <div className="row my-4">
               <div className="col-md-6">
                 <div className="card">
@@ -162,7 +174,7 @@ const Checkout = () => {
                   </div>
                 </div>
               </div>
-            </div>
+            </div>)}
           </div>
         ) : (
           <div className="container text-center py-5">
