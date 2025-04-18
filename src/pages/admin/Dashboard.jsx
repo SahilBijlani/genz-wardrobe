@@ -64,10 +64,6 @@ const Dashboard = () => {
     window.location.href = '/';  // Redirect to the home page on logout
   };
 
-  const toggleSidebar = () => {
-    setIsSidebarOpen((prev) => !prev);
-  };
-
   return (
     <div style={dashboardStyles.wrapper}>
       <motion.div
@@ -80,7 +76,7 @@ const Dashboard = () => {
 
         <nav className='mb-4'>
           <ul style={dashboardStyles.navList}>
-            {['Overview', 'Markets', 'Insights', 'Settings'].map((tab) => (
+            {['Overview', 'Markets', 'Insights'].map((tab) => (
               <li
                 key={tab}
                 style={{
@@ -180,62 +176,217 @@ const Dashboard = () => {
 
           {activeTab === 'Markets' && (
             <motion.div
-              className="card shadow-lg"
-              style={{ ...styles.card, width: '100%' }}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-            >
-              <div className="card-body">
-                <p className="card-text">Here you can see market trends and data for various cryptocurrencies.</p>
-                <ul className="list-unstyled">
-                  <li>Bitcoin - $45,000</li>
-                  <li>Ethereum - $3,200</li>
-                  <li>Ripple - $1.2</li>
-                  <li>Litecoin - $150</li>
-                  <li>Dogecoin - $0.65</li>
-                </ul>
+            className="card shadow-lg market-card"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <div className="card-body">
+              <h3 className="card-title mb-4 text-center">Cryptocurrency Market Overview</h3>
+              <div className="table-responsive">
+                <table className="table table-hover">
+                  <thead className="thead-light">
+                    <tr>
+                      <th scope="col">Coin</th>
+                      <th scope="col">Price (INR)</th>
+                      <th scope="col">24h Change</th>
+                      <th scope="col">Market Cap</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Bitcoin</td>
+                      <td>₹7,226,307.80</td>
+                      <td className="text-success">+2.5%</td>
+                      <td>₹68.5L Cr</td>
+                    </tr>
+                    <tr>
+                      <td>Ethereum</td>
+                      <td>₹135,832.17</td>
+                      <td className="text-danger">-1.2%</td>
+                      <td>₹13.2L Cr</td>
+                    </tr>
+                    <tr>
+                      <td>Ripple</td>
+                      <td>₹177.11</td>
+                      <td className="text-success">+0.8%</td>
+                      <td>₹1.6L Cr</td>
+                    </tr>
+                    <tr>
+                      <td>Litecoin</td>
+                      <td>₹6,447.75</td>
+                      <td className="text-warning">+0.5%</td>
+                      <td>₹0.6L Cr</td>
+                    </tr>
+                    <tr>
+                      <td>Dogecoin</td>
+                      <td>₹13.24</td>
+                      <td className="text-danger">-0.3%</td>
+                      <td>₹0.4L Cr</td>
+                    </tr>
+                    <tr>
+                      <td>Cardano</td>
+                      <td>₹52.49</td>
+                      <td className="text-success">+1.0%</td>
+                      <td>₹0.5L Cr</td>
+                    </tr>
+                    <tr>
+                      <td>Polkadot</td>
+                      <td>₹314.41</td>
+                      <td className="text-success">+2.0%</td>
+                      <td>₹0.3L Cr</td>
+                    </tr>
+                    <tr>
+                      <td>Solana</td>
+                      <td>₹11,421.78</td>
+                      <td className="text-danger">-1.5%</td>
+                      <td>₹0.9L Cr</td>
+                    </tr>
+                    <tr>
+                      <td>Avalanche</td>
+                      <td>₹1,627.28</td>
+                      <td className="text-warning">+0.7%</td>
+                      <td>₹0.2L Cr</td>
+                    </tr>
+                    <tr>
+                      <td>Chainlink</td>
+                      <td>₹1,082.56</td>
+                      <td className="text-success">+1.5%</td>
+                      <td>₹0.1L Cr</td>
+                    </tr>
+                    <tr>
+                      <td>Shiba Inu</td>
+                      <td>₹0.001024</td>
+                      <td className="text-danger">-2.0%</td>
+                      <td>₹0.04L Cr</td>
+                    </tr>
+                    <tr>
+                      <td>Monero</td>
+                      <td>₹18,650.81</td>
+                      <td className="text-success">+0.6%</td>
+                      <td>₹0.03L Cr</td>
+                    </tr>
+                    <tr>
+                      <td>Stellar</td>
+                      <td>₹20.80</td>
+                      <td className="text-warning">+0.3%</td>
+                      <td>₹0.05L Cr</td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
+            </div>
             </motion.div>
-          )}
+            )}
 
-          {activeTab === 'Insights' && (
-            <motion.div
-              className="card shadow-lg"
-              style={{ ...styles.card, width: '100%' }}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-            >
-              <div className="card-body">
-                <p className="card-text">Explore insights into user behavior, growth patterns, and other key metrics.</p>
-                <ul className="list-unstyled">
-                  <li>95% of users are on mobile devices.</li>
-                  <li>30% growth in the last quarter.</li>
-                  <li>Top 5 countries: USA, India, Brazil, UK, Japan.</li>
-                  <li>Average session time: 4 minutes.</li>
-                </ul>
-              </div>
-            </motion.div>
-          )}
 
-          {activeTab === 'Settings' && (
-            <motion.div
-              className="card shadow-lg"
-              style={{ ...styles.card, width: '100%' }}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-            >
-              <div className="card-body">
-                <p className="card-text">Adjust your profile settings, preferences, and app configurations.</p>
-                <ul className="list-unstyled">
-                  <li>Email Notifications - Enabled</li>
-                  <li>Dark Mode - Disabled</li>
-                  <li>Language - English</li>
-                  <li>Currency - INR</li>
-                  <li>2FA - Enabled</li>
-                </ul>
-              </div>
-            </motion.div>
-          )}
+{activeTab === 'Insights' && (
+  <motion.div
+    className="card shadow-lg market-card"
+    initial={{ opacity: 0, y: 20 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ duration: 0.6 }}
+    style={{ backgroundColor: '#f9f9f9', borderRadius: '12px' }}
+  >
+    <div className="card-body">
+      {/* Title styled like a news headline */}
+      <h3 className="card-title mb-4 text-center text-5xl font-extrabold text-blue-800">
+        Market Insights: The Latest Trends Shaping Crypto
+      </h3>
+      
+      {/* Subheading styled for news */}
+      <h5
+        className="ml-3 card-text font-extrabold text-blue-800"
+        style={{
+          whiteSpace: 'nowrap', // Ensure the text stays in a single line
+          overflow: 'hidden',  // Prevent the text from overflowing
+          display: 'inline-block',
+          animation: 'moveLeft 10s linear infinite',
+          marginTop: '30px', // Animation applied here
+        }}
+      >
+        Stay updated with today's recent news!
+      </h5>
+
+      {/* Enhanced Insights Table */}
+      <table className="table table-striped table-hover mt-5" style={{ borderCollapse: 'collapse', width: '100%' }}>
+        <thead>
+          <tr style={{ backgroundColor: '#007bff', color: 'white', borderRadius: '12px' }}>
+            <th className="text ml-4">Market Insight</th>
+            <th className="text ml-4">Details</th>
+          </tr>
+        </thead>
+        <tbody style={{ fontSize: '16px' }}>
+          <tr style={{ backgroundColor: '#f0f8ff' }}>
+            <td>📈 Mobile Access</td>
+            <td>95% of users access the platform via mobile devices.</td>
+          </tr>
+          <tr>
+            <td>📊 Growth</td>
+            <td>30% growth observed in the last quarter.</td>
+          </tr>
+          <tr style={{ backgroundColor: '#f0f8ff' }}>
+            <td>🌍 Top Countries</td>
+            <td>USA, India, Brazil, UK, Japan.</td>
+          </tr>
+          <tr>
+            <td>⏱️ Average Session</td>
+            <td>Average session duration: 4 minutes.</td>
+          </tr>
+          <tr style={{ backgroundColor: '#f0f8ff' }}>
+            <td>🚀 Investment in Crypto</td>
+            <td>14% of users plan to invest in crypto in 2025.</td>
+          </tr>
+          <tr>
+            <td>💱 Stablecoin Adoption</td>
+            <td>Stablecoin adoption increasing, disrupting traditional payments.</td>
+          </tr>
+          <tr style={{ backgroundColor: '#f0f8ff' }}>
+            <td>📉 DeFi Growth</td>
+            <td>DeFi sector experiencing rapid growth, doubling in 2025.</td>
+          </tr>
+          <tr>
+            <td>🎨 NFT Market</td>
+            <td>NFT market projected to reach ₹5 Lakh Crore by 2030.</td>
+          </tr>
+          <tr style={{ backgroundColor: '#f0f8ff' }}>
+            <td>🌐 DeFi Platforms</td>
+            <td>20% of users are involved in decentralized finance (DeFi) platforms.</td>
+          </tr>
+          <tr>
+            <td>📉 Ethereum Alternatives</td>
+            <td>25% of users have started exploring Ethereum alternatives (Solana, Polkadot, etc.).</td>
+          </tr>
+          <tr style={{ backgroundColor: '#f0f8ff' }}>
+            <td>💹 Staking</td>
+            <td>45% of crypto investors use staking to earn passive income.</td>
+          </tr>
+          <tr>
+            <td>📡 Emerging Markets</td>
+            <td>Over 50% of cryptocurrency transactions are happening in emerging markets.</td>
+          </tr>
+          <tr style={{ backgroundColor: '#f0f8ff' }}>
+            <td>🛠️ Crypto for Real Purchases</td>
+            <td>30% of users are actively using crypto for real-world purchases (e.g., travel, online shopping).</td>
+          </tr>
+          <tr>
+            <td>🔒 Security</td>
+            <td>80% of users prioritize security features, such as 2FA, in their crypto transactions.</td>
+          </tr>
+          <tr style={{ backgroundColor: '#f0f8ff' }}>
+            <td>🧑‍🤝‍🧑 Social Trading</td>
+            <td>Social trading gaining traction, with 60% of users following influencers on crypto platforms.</td>
+          </tr>
+          <tr>
+            <td>📅 Bitcoin Halving</td>
+            <td>Bitcoin halving event expected to cause major market shift in 2024.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </motion.div>
+)}
+
         </div>
       </div>
     </div>
@@ -329,7 +480,7 @@ const dashboardStyles = {
     transition: 'margin-left 0.3s',
   },
   navbar: {
-    backgroundColor: '#00ffcc',
+    backgroundColor: '#4682B4',
     padding: '20px',
     color: '#fff',
     textAlign: 'center',
