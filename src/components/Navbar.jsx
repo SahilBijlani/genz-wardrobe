@@ -156,9 +156,8 @@
                                 <li className="nav-item"><NavLink className="nav-link text-light" to="/">Home</NavLink></li>
                                 <li className="nav-item"><NavLink className="nav-link text-light" to="/product">Products</NavLink></li>
                                 <li className="nav-item"><NavLink className="nav-link text-light" to="/about">About</NavLink></li>
-                                <li className="nav-item"><NavLink className="nav-link text-light" to="/contact">Contact</NavLink></li>
                                 <li className="nav-item"><NavLink className="nav-link text-light" to="/deals">Offers</NavLink></li>
-                                
+                                <li className="nav-item"><NavLink className="nav-link text-light" to="/contact">Contact</NavLink></li>                                
 
                             </ul>
 
