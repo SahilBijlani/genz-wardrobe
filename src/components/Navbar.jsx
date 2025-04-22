@@ -156,9 +156,16 @@
                                 <li className="nav-item"><NavLink className="nav-link text-light" to="/">Home</NavLink></li>
                                 <li className="nav-item"><NavLink className="nav-link text-light" to="/product">Products</NavLink></li>
                                 <li className="nav-item"><NavLink className="nav-link text-light" to="/about">About</NavLink></li>
-                                <li className="nav-item"><NavLink className="nav-link text-light" to="/deals">Offers</NavLink></li>
-                                <li className="nav-item"><NavLink className="nav-link text-light" to="/contact">Contact</NavLink></li>                                
-
+                                <li className="nav-item"><NavLink className="nav-link text-light" to="/contact">Contact</NavLink></li>      
+                                <li className="nav-item">
+  <NavLink to="/deals" className="nav-link text-light position-relative">
+    Offers
+    <span className="badge bg-danger position-absolute top-0 start-100 translate-middle rounded-pill">
+      New
+    </span>
+  </NavLink>
+</li>
+                             
                             </ul>
 
                             <div className="d-flex align-items-center">
@@ -190,55 +197,54 @@
     </>
 )}
 
+    <NavLink to="/cart" className="btn btn-outline-light ml-2">
+        <i className="fa fa-shopping-cart"></i> Cart ({state.length})
+    </NavLink>
+    <NavLink to="/admin/dashboard" className="btn btn-outline-light ml-2">
+    <i className="fa fa-tachometer"></i> Admin Dashboard
+    </NavLink>
+    </div>
+</div>
+</div>
+</nav>
 
+    {showPrime && (
+        <div className="prime-modal">
+            <div className="prime-overlay" onClick={() => setShowPrime(false)}></div>
+            <div className="prime-container">
+                {/* Close button at top-right corner */}
+                <button className="close-btn" onClick={() => setShowPrime(false)}>✖</button>
 
-
-                                <NavLink to="/cart" className="btn btn-outline-light ml-2">
-                                    <i className="fa fa-shopping-cart"></i> Cart ({state.length})
-                                </NavLink>
-
-                            </div>
+                <h2 className="text-center mb-4">Upgrade to Prime</h2>
+                <div className="prime-cards">
+                    {["Basic", "Standard", "Premium"].map((plan, index) => (
+                        <div key={index} className={`prime-card ${plan.toLowerCase()} ${selectedPlan === plan ? "selected" : ""}`} onClick={() => handlePlanSelect(plan)}>
+                            <h3>{plan}</h3>
+                            {planDetails[plan].features.map((feature, idx) => (
+                                <p key={idx}>{feature}</p>
+                            ))}
+                            <button 
+                                className={`btn ${plan === "Basic" ? "btn-secondary disabled" : "btn-primary"}`} 
+                                onClick={() => plan !== "Basic" && handlePayment(plan)}
+                            >
+                                {planDetails[plan].label}
+                            </button>
                         </div>
-                    </div>
-                </nav>
+                    ))}
+                </div>
 
-                {showPrime && (
-                    <div className="prime-modal">
-                        <div className="prime-overlay" onClick={() => setShowPrime(false)}></div>
-                        <div className="prime-container">
-                            {/* Close button at top-right corner */}
-                            <button className="close-btn" onClick={() => setShowPrime(false)}>✖</button>
-
-                            <h2 className="text-center mb-4">Upgrade to Prime</h2>
-                            <div className="prime-cards">
-                                {["Basic", "Standard", "Premium"].map((plan, index) => (
-                                    <div key={index} className={`prime-card ${plan.toLowerCase()} ${selectedPlan === plan ? "selected" : ""}`} onClick={() => handlePlanSelect(plan)}>
-                                        <h3>{plan}</h3>
-                                        {planDetails[plan].features.map((feature, idx) => (
-                                            <p key={idx}>{feature}</p>
-                                        ))}
-                                        <button 
-                                            className={`btn ${plan === "Basic" ? "btn-secondary disabled" : "btn-primary"}`} 
-                                            onClick={() => plan !== "Basic" && handlePayment(plan)}
-                                        >
-                                            {planDetails[plan].label}
-                                        </button>
-                                    </div>
-                                ))}
-                            </div>
-
-                            {selectedPlan !== "Basic" && (
-                                <div className="qr-code-container d-none">
-                                    <h5>Scan to Join {selectedPlan}</h5>
-                                    <div className="qr-code-box">
-                                        <QRCodeCanvas value={upiLink} size={180} />
-                                        <p className="mt-2">or <a href={upiLink} className="text-primary" target="_blank" rel="noopener noreferrer">Click to Pay</a></p>
-                                    </div>
-                                </div>
-                            )}
+                {selectedPlan !== "Basic" && (
+                    <div className="qr-code-container d-none">
+                        <h5>Scan to Join {selectedPlan}</h5>
+                        <div className="qr-code-box">
+                            <QRCodeCanvas value={upiLink} size={180} />
+                            <p className="mt-2">or <a href={upiLink} className="text-primary" target="_blank" rel="noopener noreferrer">Click to Pay</a></p>
                         </div>
                     </div>
                 )}
+            </div>
+        </div>
+    )}
 
                     <style>{`
                     /* Navbar: Ensure padding and spacing are optimized */

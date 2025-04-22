@@ -26,7 +26,7 @@ const ProtectedRoute = ({ children }) => {
     return <div className="text-center mt-5">Checking access...</div>;
   }
 
-  return isAdmin ? children : <Navigate to="/" replace />;
+  return isAdmin ? children : <Navigate to="/unauthorized" replace />;
 };
 
 export default ProtectedRoute;

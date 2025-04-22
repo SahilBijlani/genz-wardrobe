@@ -1,31 +1,54 @@
-import React from "react";
+import React, { useState } from "react";
 import { Footer, Navbar } from "../components";
 import { useSelector, useDispatch } from "react-redux";
 import { addCart, delCart } from "../redux/action";
 import { Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext"; // adjust path if needed
+import { useNavigate } from "react-router-dom";
 
 const Cart = () => {
   const state = useSelector((state) => state.handleCart);
   const dispatch = useDispatch();
+  const { user } = useAuth(); // 👈 get current user
+  const navigate = useNavigate();
+
+  // Modal state
+  const [showLoginModal, setShowLoginModal] = useState(false);
+
+  const handleCheckout = () => {
+    if (user) {
+      navigate("/checkout");
+    } else {
+      setShowLoginModal(true); // Show login modal instead of alert
+    }
+  };
 
   const EmptyCart = () => {
     return (
-      <div className="container">
-        <div className="row">
-          <div className="col-md-12 py-5 bg-light text-center mb-4">
-            <h4 className="p-3 display-5 mb-4">Your Cart is Empty</h4>
-            <Link to="/" className="btn btn-outline-dark mr-4">
-              <i className="fa fa-arrow-left"></i> Continue Shopping
-            </Link>
+      <>
+        <div className="container my-5 d-flex flex-column align-items-center justify-content-center text-center">
+          <div className="card border-0 p-5" style={{ maxWidth: '600px' }}>
+            <div className="card-body">
+              <h1 className="display-4 text-secondary mb-4">
+                <i className="fa fa-shopping-cart me-2"></i>Your Cart is Empty
+              </h1>
+              <p className="lead text-muted mb-4">
+                Looks like you haven't added anything to your cart yet.
+              </p>
+              <Link to="/" className="btn btn-outline-primary btn-lg">
+                <i className="fa fa-arrow-left me-2"></i>Continue Shopping
+              </Link>
+            </div>
           </div>
         </div>
-      </div>
+      </>
     );
   };
 
   const addItem = (product) => {
     dispatch(addCart(product));
   };
+
   const removeItem = (product) => {
     dispatch(delCart(product));
   };
@@ -134,12 +157,12 @@ const Cart = () => {
                       </li>
                     </ul>
 
-                    <Link
-                      to="/checkout"
+                    <button
+                      onClick={handleCheckout}
                       className="btn btn-dark btn-lg btn-block mb-4"
                     >
                       Go to checkout
-                    </Link>
+                    </button>
                   </div>
                 </div>
               </div>
@@ -158,7 +181,50 @@ const Cart = () => {
         <hr />
         {state.length > 0 ? <ShowCart /> : <EmptyCart />}
       </div>
-      <br /><br /><br /><br /><br /><br /><br /><br />
+
+      {/* Modal for login */}
+      {showLoginModal && (
+        <>
+          <div className="modal fade show d-block" tabIndex="-1">
+            <div className="modal-dialog modal-dialog-centered">
+              <div className="modal-content">
+                <div className="modal-header">
+                  <h5 className="modal-title">Login Required</h5>
+                  <button
+                    type="button"
+                    className="btn-close"
+                    onClick={() => setShowLoginModal(false)}
+                  ></button>
+                </div>
+                <div className="modal-body">
+                  <p>You need to be logged in to proceed to checkout.</p>
+                </div>
+                <div className="modal-footer">
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    onClick={() => setShowLoginModal(false)}
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={() => {
+                      setShowLoginModal(false);
+                      navigate("/login");
+                    }}
+                  >
+                    Login Now
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="modal-backdrop fade show"></div>
+        </>
+      )}
+<br /><br />
       <Footer />
     </>
   );
