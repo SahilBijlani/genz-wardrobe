@@ -202,14 +202,14 @@ const Cart = () => {
                 <div className="modal-footer">
                   <button
                     type="button"
-                    className="btn btn-secondary"
+                    className="btn btn-danger"
                     onClick={() => setShowLoginModal(false)}
                   >
                     Cancel
                   </button>
                   <button
                     type="button"
-                    className="btn btn-primary"
+                    className="btn btn-dark"
                     onClick={() => {
                       setShowLoginModal(false);
                       navigate("/login");
@@ -226,6 +226,31 @@ const Cart = () => {
       )}
 <br /><br />
       <Footer />
+
+      {/* Add styles for the modal animation */}
+      <style>
+        {`
+          /* Smooth fade and scale effect for the modal */
+          .modal.fade .modal-dialog {
+            transition: transform 0.3s ease-out;
+            transform: scale(0.7);
+          }
+
+          .modal.show .modal-dialog {
+            transform: scale(1);
+          }
+
+          /* Modal backdrop fade-in effect */
+          .modal-backdrop.fade {
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+          }
+
+          .modal-backdrop.show {
+            opacity: 0.5;
+          }
+        `}
+      </style>
     </>
   );
 };
