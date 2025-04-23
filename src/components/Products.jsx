@@ -20,6 +20,37 @@ const Products = () => {
 
   const dispatch = useDispatch();
   const addProduct = (product) => dispatch(addCart(product));
+
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const recognition = SpeechRecognition ? new SpeechRecognition() : null;
+
+  const [isListening, setIsListening] = useState(false);
+
+const startListening = () => {
+  if (!recognition) {
+    alert("Your browser does not support voice recognition.");
+    return;
+  }
+
+  recognition.start();
+  setIsListening(true);
+
+  recognition.onresult = (event) => {
+    const voiceSearch = event.results[0][0].transcript;
+    setSearchTerm(voiceSearch); // this updates your searchTerm directly
+    setIsListening(false);
+  };
+
+  recognition.onerror = (event) => {
+    console.error("Speech recognition error:", event.error);
+    setIsListening(false);
+  };
+
+  recognition.onend = () => {
+    setIsListening(false);
+  };
+};
+
       
   useEffect(() => {
     const getProducts = async () => {
@@ -91,9 +122,92 @@ const Products = () => {
   }, [searchTerm, priceRange, selectedRating, selectedCategory, sortOption, data]);
 
   return (
-    <div className="container my-3 py-2">
-      <h2 className="display-5 text-center">Latest Products</h2>
-      <hr />
+    <div className="container my-4 py-3">
+  <div className="row align-items-center justify-content-between">
+    {/* Centered Title */}
+    <div className="col-12 col-md-6 text-center text-md-start mb-3 mb-md-0 mx-auto mx-md-0">
+      <h2 className="display-5">Latest Products</h2>
+    </div>
+
+    {/* Search + Voice Filter */}
+    <div className="col-12 col-md-5 col-lg-4 ">
+      <label className="form-label fw-semibold text-muted mb-1">Search for Products</label>
+      <div className="input-group">
+        <input
+          type="text"
+          className="form-control border-end-0  mb-2"
+          placeholder="Type or use voice to search..."
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+        />
+        <button
+  type="button"
+  className={`btn ${isListening ? "btn-outline-danger" : "btn-outline-primary"} border-start-0 custom-voice-btn`}
+  onClick={startListening}
+  title="Click to use voice"
+>
+  <i className={`fa ${isListening ? 'fa-microphone' : 'fa-microphone-slash'}`}></i>
+</button>
+
+
+      </div>
+      {isListening && (
+        <small className="text-danger d-block  mb-4">Listening... speak clearly</small>
+      )}
+    </div>
+  
+
+  <style>{`
+    .display-5 {
+      text-align: flex;
+      margin-bottom: 50px;
+      position: relative;
+    }
+    
+    .custom-voice-btn {
+  height: 38px;
+  padding-top: 2px;
+  padding-bottom: 2px;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+
+    .section-title::after {
+      content: "";
+      width: 60px;
+      height: 4px;
+      background: #0d6efd;
+      display: block;
+      margin: 0.5rem auto 0;
+      border-radius: 2px;
+    }
+
+    .input-group input:focus,
+    .input-group .btn:focus {
+      box-shadow: none;
+      border-color: #0d6efd;
+    }
+
+    input::placeholder {
+      font-style: italic;
+      color: #adb5bd;
+    }
+
+    @media (max-width: 768px) {
+      .section-title {
+        font-size: 1.75rem;
+      }
+
+      .input-group {
+        flex-wrap: nowrap;
+      }
+    }
+  `}</style>
+</div>
 
       {/* Filters Section */}
       <div className="card shadow-sm p-3 mb-4">
@@ -230,7 +344,7 @@ const Products = () => {
           ))
         )}
       </div>
-      <br /><br /><br /><br /><br />
+      <br /><br /><br /><br /><br /><br /><br /><br />
     </div>
   );
 };
