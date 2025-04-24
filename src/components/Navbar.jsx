@@ -88,7 +88,7 @@
     
         const handleLogout = async () => {
             await signOut(auth);
-            window.location.reload();
+            window.location.href = '/login';
         };
     
         const handlePlanSelect = (plan) => {
@@ -178,8 +178,8 @@
                         </button>
 
                         <button className="btn btn-danger ml-2" onClick={handleLogout}>
-            <i className="fa fa-sign-out-alt"></i> Logout
-        </button>
+                            <i className="fa fa-sign-out-alt"></i> Logout
+                        </button>
     </>
 ) : (
     <>
