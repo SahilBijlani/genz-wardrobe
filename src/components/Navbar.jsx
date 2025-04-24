@@ -98,7 +98,7 @@
         const upiID = "bijlanisahil511-1@okaxis";
         const planDetails = {
             Basic: {
-                price: "1",
+                price: "19",
                 label: "Basic ₹19 / month *",
                 features: [
                     "✔ Free Standard Shipping",
@@ -107,7 +107,7 @@
                 ],
             },
             Standard: {
-                price: "1",
+                price: "99",
                 label: "Standard ₹99 / month *",
                 features: [
                     "✔ Faster Delivery (2-3 Days)",
@@ -117,7 +117,7 @@
                 ],
             },
             Premium: {
-                price: "1",
+                price: "129",
                 label: "Premium ₹129 / month *",
                 features: [
                     "✔ Express Delivery (1-2 Days)",
@@ -214,22 +214,31 @@
                 <button className="close-btn" onClick={() => setShowPrime(false)}>✖</button>
 
                 <h2 className="text-center mb-4">Upgrade to Prime</h2>
-                <div className="prime-cards">
-                    {["Basic", "Standard", "Premium"].map((plan, index) => (
-                        <div key={index} className={`prime-card ${plan.toLowerCase()} ${selectedPlan === plan ? "selected" : ""}`} onClick={() => handlePlanSelect(plan)}>
-                            <h3>{plan}</h3>
-                            {planDetails[plan].features.map((feature, idx) => (
-                                <p key={idx}>{feature}</p>
-                            ))}
-                            <button 
-                                className={`btn ${plan === "Basic" ? "btn-secondary disabled" : "btn-primary"}`} 
-                                onClick={() => plan !== "Basic" && handlePayment(plan)}
-                            >
-                                {planDetails[plan].label}
-                            </button>
-                        </div>
-                    ))}
-                </div>
+<div className="prime-cards">
+    {["Basic", "Standard", "Premium"].map((plan, index) => (
+        <div
+            key={index}
+            className={`prime-card ${plan.toLowerCase()} ${selectedPlan === plan ? "selected" : ""}`}
+            onClick={() => handlePlanSelect(plan)}
+        >
+            <h3>{plan}</h3>
+            {planDetails[plan].features.map((feature, idx) => (
+                <p key={idx}>{feature}</p>
+            ))}
+            <button
+                className={`btn ${plan === "Basic" ? "btn-secondary disabled" : "btn-primary disabled"}`}
+                onClick={() => plan !== "Basic" && handlePayment(plan)}
+            >
+                {planDetails[plan].label}
+            </button>
+        </div>
+    ))}
+</div>
+<span className="plan-info-text d-block mt-4">
+    Note: You can manage and upgrade your plans in the profile settings.
+</span>
+
+
 
                 {selectedPlan !== "Basic" && (
                     <div className="qr-code-container d-none">
@@ -246,6 +255,15 @@
 
                     <style>{`
                     /* Navbar: Ensure padding and spacing are optimized */
+                    .plan-info-text {
+    font-size: 1.1rem; /* Slightly larger font size */
+    font-weight: bold; /* Make text bold */
+    color: #FF5733; /* A vibrant orange-red color (or any color of your choice) */
+    text-align: center;
+    margin-top: 1.5rem;
+    font-family: 'Arial', sans-serif; /* Custom font family (optional) */
+}
+
 @media (max-width: 768px) {
     .navbar-nav {
         text-align: center;
@@ -261,6 +279,7 @@
         width: 100%; /* Make buttons full-width for easy tapping */
         margin-bottom: 5px;
     }
+    
 }
 
 /* Ensure Navbar is Responsive */

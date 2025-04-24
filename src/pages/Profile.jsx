@@ -70,9 +70,9 @@ const Profile = () => {
         };
 
         const planDetails = {
-            Basic: { price: "1" }, // Use actual prices
-            Standard: { price: "1" },
-            Premium: { price: "1" },
+            Basic: { price: "19" }, // Use actual prices
+            Standard: { price: "99" },
+            Premium: { price: "129" },
         };
 
         const selectedPlan = "Premium"; // or allow user to choose plan
