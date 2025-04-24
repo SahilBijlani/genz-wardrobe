@@ -5,18 +5,18 @@
     import { auth, onAuthStateChanged, signOut } from "./firebase";
 
     const Navbar = () => {
-        const state = useSelector((state) => state.handleCart);
         const [user, setUser] = useState(null);
+        const state = useSelector((state) => state.handleCart);
         const [showPrime, setShowPrime] = useState(false);
         const [selectedPlan, setSelectedPlan] = useState("Basic");
-
+    
         const loadRazorpayScript = () => {
             return new Promise((resolve) => {
                 if (window.Razorpay) {
                     resolve(true);
                     return;
                 }
-        
+    
                 const script = document.createElement("script");
                 script.src = "https://checkout.razorpay.com/v1/checkout.js";
                 script.onload = () => {
@@ -28,17 +28,17 @@
                 document.body.appendChild(script);
             });
         };
-        
+    
         const handlePayment = async () => {
             const isLoaded = await loadRazorpayScript();
-        
+    
             if (!isLoaded) {
                 alert("Failed to load Razorpay SDK. Check your internet connection.");
                 return;
             }
-        
+    
             const selectedPlanDetails = planDetails[selectedPlan];
-        
+    
             const options = {
                 key: "rzp_live_fsmqWmR1Y6YrdY",
                 amount: selectedPlanDetails.price * 100,
@@ -46,14 +46,16 @@
                 name: "Genz Wardrobe",
                 description: `Payment for ${selectedPlan} Plan`,
                 handler: function (response) {
-                    alert(`Payment successful! Payment ID: ${response.razorpay_payment_id}`);
-        
+                    // alert(`Payment successful! Payment ID: ${response.razorpay_payment_id}`);
+    
                     // ✅ Store the purchased plan in localStorage
                     localStorage.setItem("currentPlan", selectedPlan);
-        
+    
                     // ✅ Update state to reflect the new plan
-                    setSelectedPlan(selectedPlan);
+                    setSelectedPlan(selectedPlan);  // Update selectedPlan in state
                     setShowPrime(false); // Close the modal after successful purchase
+    
+                    // Optionally, update the user in Firestore or database with the new plan
                 },
                 prefill: {
                     name: user?.displayName || "John Doe",
@@ -63,41 +65,40 @@
                 theme: {
                     color: "#3399cc",
                 },
-                payment_capture: 1, 
+                payment_capture: 1,
             };
-        
+    
             const rzp = new window.Razorpay(options);
             rzp.open();
         };
-        
-        
+    
         useEffect(() => {
             const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
                 setUser(currentUser);
             });
-        
+    
             // ✅ Correctly fetch stored plan and force re-render
             const storedPlan = localStorage.getItem("currentPlan");
             if (storedPlan) {
-                setSelectedPlan(storedPlan); 
-            } 
-        
+                setSelectedPlan(storedPlan);
+            }
+    
             return () => unsubscribe();
         }, []);
-        
+    
         const handleLogout = async () => {
             await signOut(auth);
             window.location.reload();
         };
-
+    
         const handlePlanSelect = (plan) => {
             setSelectedPlan(plan);
         };
-
+    
         const upiID = "bijlanisahil511-1@okaxis";
         const planDetails = {
             Basic: {
-                price: "19",
+                price: "1",
                 label: "Basic ₹19 / month *",
                 features: [
                     "✔ Free Standard Shipping",
@@ -106,18 +107,17 @@
                 ],
             },
             Standard: {
-                price: "99",
+                price: "1",
                 label: "Standard ₹99 / month *",
                 features: [
                     "✔ Faster Delivery (2-3 Days)",
                     "✔ Early Access to Sales",
                     "✔ Priority Customer Support",
-
                     "✔ Exclusive Member Discounts"
                 ],
             },
             Premium: {
-                price: "129",
+                price: "1",
                 label: "Premium ₹129 / month *",
                 features: [
                     "✔ Express Delivery (1-2 Days)",
@@ -128,10 +128,8 @@
                 ],
             }
         };
-        
-
+    
         const upiLink = `upi://pay?pa=${upiID}&pn=Sahil%20Bijlani&tn=Join%20${selectedPlan}%20Plan&am=${planDetails[selectedPlan].price}&cu=INR`;
-
         return (
             <>
                 <nav className="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm py-3 sticky-top">
