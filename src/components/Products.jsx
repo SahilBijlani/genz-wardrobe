@@ -126,7 +126,7 @@ const startListening = () => {
   <div className="row align-items-center justify-content-between">
     {/* Centered Title */}
     <div className="col-12 col-md-6 text-center text-md-start mb-3 mb-md-0 mx-auto mx-md-0">
-      <h2 className="display-5">Latest Products</h2>
+      <h2 className="display-5 mt-2">Latest Products</h2>
     </div>
 
     {/* Search + Voice Filter */}
