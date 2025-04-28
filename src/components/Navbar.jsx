@@ -134,8 +134,18 @@
             <>
                 <nav className="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm py-3 sticky-top">
                     <div className="container">
-                        <NavLink className="navbar-brand fw-bold fs-4 text-light ml-3" to="/">
-                            Genz Wardrobe
+                    <NavLink className="navbar-brand fw-bold fs-4 text-light ml-3" to="/">
+                        <img
+                            src="/assets/genz-logo.jpeg"
+                            alt="Genz Wardrobe"
+                            style={{
+                            height: "40px",
+                            width: "40px",
+                            objectFit: "cover",
+                            borderRadius: "50%",   // This makes it a perfect circle
+                            border: "2px solid white" // Optional: white border around the circle
+                            }}
+                        />
                         </NavLink>
                         <button
                             className="navbar-toggler"

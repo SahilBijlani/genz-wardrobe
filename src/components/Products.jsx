@@ -292,7 +292,7 @@ const startListening = () => {
           filter.map((product, index) => (
             <motion.div
               key={product.id}
-              className="col-md-4 col-sm-6 col-xs-8 col-12 mb-4"
+              className="col-md-4 col-sm-6 col-xs-8 col-12 mb-4 shadow-sm"
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
