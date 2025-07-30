@@ -24,11 +24,12 @@ const Checkout = () => {
   const [loading, setLoading] = useState(false);  // Loading state to control spinner visibility
 
   const coupons = {
-    "WELCOME100": { type: "flat", value: 100 },
+    "WELCOME10": { type: "percentage", value: 10 },
     "SAVE15": { type: "percentage", value: 15 },
-    "FESTIVE50": { type: "flat", value: 50 },
-    "BIGSALE": { type: "percentage", value: 20 },
-    "NEWUSER20": { type: "flat", value: 20 },
+    "FESTIVE50": { type: "percentage", value: 50 },
+    "BIGSALE": { type: "percentage", value: 250 },
+    "NEWUSER20": { type: "percentage", value: 20 },
+    "SUMMER25": { type: "percentage", value: 25 },
   };
 
   const subtotal = state.reduce((acc, item) => acc + item.price * item.qty, 0);

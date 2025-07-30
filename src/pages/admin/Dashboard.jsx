@@ -5,6 +5,7 @@ import { Chart as ChartJS } from 'chart.js/auto';
 import { motion } from 'framer-motion';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
+
 const CryptoCard = () => {
   const [prices, setPrices] = useState({ bitcoin: {}, ethereum: {} });
 
@@ -45,7 +46,47 @@ const CryptoCard = () => {
 const Dashboard = () => {
   const [activeTab, setActiveTab] = useState('Overview');
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [coupons, setCoupons] = useState([
+    {
+      id: '1',
+      code: 'SUMMER25',
+      discount: 25,
+      expiry: '2023-12-31',
+      minPurchase: 1000,
+      maxUses: 100,
+      usedCount: 42,
+      isActive: true,
+      isFeatured: true
+    },
+    {
+      id: '2',
+      code: 'WELCOME10',
+      discount: 10,
+      expiry: '2023-10-15',
+      minPurchase: 0,
+      maxUses: null,
+      usedCount: 87,
+      isActive: false,
+      isFeatured: false
+    }
+  ]);
 
+  const [coupon, setCoupon] = useState({
+    id: '',
+    code: '',
+    discount: '',
+    expiry: '',
+    minPurchase: '',
+    maxUses: '',
+    isActive: true
+  });
+
+  const [editingCoupon, setEditingCoupon] = useState(false);
+  const [errors, setErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [searchTerm, setSearchTerm] = useState('');
+
+  
   const chartData = {
     labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
     datasets: [
@@ -59,6 +100,112 @@ const Dashboard = () => {
       },
     ],
   };
+
+  const filteredCoupons = coupons.filter(c => 
+  c.code.toLowerCase().includes(searchTerm.toLowerCase())
+);
+
+// Helper functions
+const getStatusText = (coupon) => {
+  if (!coupon.isActive) return 'Inactive';
+  if (new Date(coupon.expiry) < new Date()) return 'Expired';
+  if (coupon.maxUses && coupon.usedCount >= coupon.maxUses) return 'Used Up';
+  return 'Active';
+};
+
+const getStatusBadgeClass = (coupon) => {
+  if (!coupon.isActive) return 'bg-secondary';
+  if (new Date(coupon.expiry) < new Date()) return 'bg-danger';
+  if (coupon.maxUses && coupon.usedCount >= coupon.maxUses) return 'bg-warning text-dark';
+  return 'bg-success';
+};
+
+// Form handlers
+const validateForm = () => {
+  const newErrors = {};
+  
+  if (!coupon.code.trim()) {
+    newErrors.code = 'Coupon code is required';
+  } else if (!/^[A-Z0-9]+$/.test(coupon.code)) {
+    newErrors.code = 'Only letters and numbers allowed';
+  }
+  
+  if (!coupon.discount || isNaN(coupon.discount)) {
+    newErrors.discount = 'Discount must be a number';
+  } else if (coupon.discount < 1 || coupon.discount > 100) {
+    newErrors.discount = 'Discount must be between 1-100%';
+  }
+  
+  if (!coupon.expiry) {
+    newErrors.expiry = 'Expiry date is required';
+  } else if (new Date(coupon.expiry) < new Date()) {
+    newErrors.expiry = 'Expiry date must be in the future';
+  }
+  
+  setErrors(newErrors);
+  return Object.keys(newErrors).length === 0;
+};
+
+const handleCouponSubmit = (e) => {
+  e.preventDefault();
+  
+  if (!validateForm()) return;
+  
+  setIsSubmitting(true);
+  
+  // Simulate API call
+  setTimeout(() => {
+    if (editingCoupon) {
+      // Update existing coupon
+      setCoupons(coupons.map(c => 
+        c.id === coupon.id ? coupon : c
+      ));
+    } else {
+      // Add new coupon
+      const newCoupon = {
+        ...coupon,
+        id: Date.now().toString(),
+        usedCount: 0,
+        isFeatured: false
+      };
+      setCoupons([...coupons, newCoupon]);
+    }
+    
+    handleResetForm();
+    setIsSubmitting(false);
+  }, 1000);
+};
+
+const handleEditCoupon = (couponToEdit) => {
+  setCoupon(couponToEdit);
+  setEditingCoupon(true);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+const handleDeleteCoupon = (id) => {
+  if (window.confirm('Are you sure you want to delete this coupon?')) {
+    setCoupons(coupons.filter(c => c.id !== id));
+  }
+};
+
+const handleResetForm = () => {
+  setCoupon({
+    id: '',
+    code: '',
+    discount: '',
+    expiry: '',
+    minPurchase: '',
+    maxUses: '',
+    isActive: true
+  });
+  setEditingCoupon(false);
+  setErrors({});
+};
+
+const handleCopyCoupon = (code) => {
+  navigator.clipboard.writeText(code);
+  alert(`Coupon code "${code}" copied to clipboard!`);
+};
 
   const handleLogout = () => {
     window.location.href = '/';  // Redirect to the home page on logout
@@ -75,21 +222,44 @@ const Dashboard = () => {
         <h1 style={dashboardStyles.brand}>Dashboard</h1>
 
         <nav className='mb-4'>
-          <ul style={dashboardStyles.navList}>
-            {['Overview', 'Markets', 'Insights'].map((tab) => (
-              <li
-                key={tab}
-                style={{
-                  ...dashboardStyles.navItem,
-                  backgroundColor: activeTab === tab ? '#e0e0e0' : 'transparent',
-                }}
-                onClick={() => setActiveTab(tab)}
-              >
-                <a href="#" style={dashboardStyles.navLink}>{tab}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+  <ul style={dashboardStyles.navList}>
+    {['Overview', 'Markets', 'Insights', 'Coupons'].map((tab) => (
+      <li
+        key={tab}
+        style={{
+          ...dashboardStyles.navItem,
+          backgroundColor: activeTab === tab ? '#e0e0e0' : 'transparent',
+        }}
+        onClick={() => setActiveTab(tab)}
+      >
+        <a 
+          href="#" 
+          style={dashboardStyles.navLink}
+          onClick={(e) => e.preventDefault()} // Prevent default anchor behavior
+        >
+          {tab === 'Coupons' ? (
+            <>
+              <i className="fas fa-tag me-2"></i> {tab}
+            </>
+          ) : tab === 'Overview' ? (
+            <>
+              <i className="fas fa-home me-2"></i> {tab}
+            </>
+          ) : tab === 'Markets' ? (
+            <>
+              <i className="fas fa-chart-line me-2"></i> {tab}
+            </>
+          ) : (
+            <>
+              <i className="fas fa-lightbulb me-2"></i> {tab}
+            </>
+          )}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+        
 
         <button onClick={handleLogout} style={dashboardStyles.logoutButton}>Logout</button>
       </motion.div>
@@ -279,6 +449,232 @@ const Dashboard = () => {
             </motion.div>
             )}
 
+
+           {activeTab === 'Coupons' && (
+    <motion.div
+      className="card shadow-lg"
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6 }}
+    >
+      <div className="card-body">
+        {/* Enhanced Coupon Form */}
+        <div className="card mb-4">
+          <div className="card-header bg-primary text-white">
+            <h4>{editingCoupon ? 'Edit Coupon' : 'Add New Coupon'}</h4>
+          </div>
+          <div className="card-body">
+            <form onSubmit={handleCouponSubmit}>
+              <div className="row">
+                <div className="col-md-4 mb-3">
+                  <label htmlFor="couponCode" className="form-label">Coupon Code *</label>
+                  <input 
+                    type="text" 
+                    className={`form-control ${errors.code && 'is-invalid'}`}
+                    id="couponCode" 
+                    value={coupon.code}
+                    onChange={(e) => setCoupon({...coupon, code: e.target.value.toUpperCase()})}
+                    placeholder="e.g. SUMMER20"
+                    required
+                  />
+                  {errors.code && <div className="invalid-feedback">{errors.code}</div>}
+                </div>
+                
+                <div className="col-md-4 mb-3">
+                  <label htmlFor="discountValue" className="form-label">Discount Value *</label>
+                  <div className="input-group">
+                    <input 
+                      type="number" 
+                      className={`form-control ${errors.discount && 'is-invalid'}`}
+                      id="discountValue" 
+                      value={coupon.discount}
+                      onChange={(e) => setCoupon({...coupon, discount: e.target.value})}
+                      placeholder="e.g. 20"
+                      min="1"
+                      max="100"
+                      required
+                    />
+                    <span className="input-group-text">%</span>
+                    {errors.discount && <div className="invalid-feedback">{errors.discount}</div>}
+                  </div>
+                </div>
+                
+                <div className="col-md-4 mb-3">
+                  <label htmlFor="expiryDate" className="form-label">Expiry Date *</label>
+                  <input 
+                    type="date" 
+                    className={`form-control ${errors.expiry && 'is-invalid'}`}
+                    id="expiryDate" 
+                    value={coupon.expiry}
+                    onChange={(e) => setCoupon({...coupon, expiry: e.target.value})}
+                    min={new Date().toISOString().split('T')[0]}
+                    required
+                  />
+                  {errors.expiry && <div className="invalid-feedback">{errors.expiry}</div>}
+                </div>
+                
+                <div className="col-md-6 mb-3">
+                  <label htmlFor="minPurchase" className="form-label">Minimum Purchase (₹)</label>
+                  <input 
+                    type="number" 
+                    className="form-control"
+                    id="minPurchase" 
+                    value={coupon.minPurchase || ''}
+                    onChange={(e) => setCoupon({...coupon, minPurchase: e.target.value})}
+                    placeholder="No minimum"
+                    min="0"
+                  />
+                </div>
+                
+                <div className="col-md-6 mb-3">
+                  <label htmlFor="maxUses" className="form-label">Maximum Uses</label>
+                  <input 
+                    type="number" 
+                    className="form-control"
+                    id="maxUses" 
+                    value={coupon.maxUses || ''}
+                    onChange={(e) => setCoupon({...coupon, maxUses: e.target.value})}
+                    placeholder="Unlimited"
+                    min="1"
+                  />
+                </div>
+                
+                <div className="col-12 mb-3">
+                  <div className="form-check">
+                    <input
+                      className="form-check-input"
+                      type="checkbox"
+                      id="isActive"
+                      checked={coupon.isActive !== false}
+                      onChange={(e) => setCoupon({...coupon, isActive: e.target.checked})}
+                    />
+                    <label className="form-check-label" htmlFor="isActive">
+                      Active Coupon
+                    </label>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="d-flex justify-content-between">
+                <button 
+                  type="button" 
+                  className="btn btn-secondary"
+                  onClick={handleResetForm}
+                >
+                  Cancel
+                </button>
+                
+                <button 
+                  type="submit" 
+                  className="btn btn-success"
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? (
+                    <>
+                      <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                      Processing...
+                    </>
+                  ) : (
+                    editingCoupon ? 'Update Coupon' : 'Create Coupon'
+                  )}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      {/* Enhanced Coupons Table */}
+      <div className="card">
+        <div className="card-header bg-info text-white d-flex justify-content-between align-items-center">
+          <h4>Existing Coupons</h4>
+          <div>
+            <input 
+              type="text" 
+              className="form-control form-control-sm" 
+              placeholder="Search coupons..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              style={{width: '200px'}}
+            />
+          </div>
+        </div>
+        <div className="card-body">
+          {coupons.length === 0 ? (
+            <div className="text-center py-4">
+              <i className="fas fa-tag fa-3x text-muted mb-3"></i>
+              <p className="text-muted">No coupons found. Create your first coupon!</p>
+            </div>
+          ) : (
+            <div className="table-responsive">
+              <table className="table table-striped table-hover">
+                <thead>
+                  <tr>
+                    <th>Code</th>
+                    <th>Discount</th>
+                    <th>Expiry</th>
+                    <th>Min. Purchase</th>
+                    <th>Uses</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredCoupons.map((c) => (
+                    <tr key={c.id}>
+                      <td>
+                        <span className="font-monospace">{c.code}</span>
+                        {c.isFeatured && (
+                          <span className="badge bg-warning ms-2">Featured</span>
+                        )}
+                      </td>
+                      <td>{c.discount}%</td>
+                      <td>
+                        {new Date(c.expiry).toLocaleDateString()}
+                        {new Date(c.expiry) < new Date() && (
+                          <i className="fas fa-exclamation-circle text-danger ms-2" title="Expired"></i>
+                        )}
+                      </td>
+                      <td>{c.minPurchase ? `₹${c.minPurchase}` : '-'}</td>
+                      <td>
+                        {c.usedCount || 0}{c.maxUses ? `/${c.maxUses}` : ''}
+                      </td>
+                      <td>
+                        <span className={`badge ${getStatusBadgeClass(c)}`}>
+                          {getStatusText(c)}
+                        </span>
+                      </td>
+                      <td>
+                        <button 
+                          className="btn btn-sm btn-warning me-2"
+                          onClick={() => handleEditCoupon(c)}
+                        >
+                          <i className="fas fa-edit"></i>
+                        </button>
+                        <button 
+                          className="btn btn-sm btn-danger"
+                          onClick={() => handleDeleteCoupon(c.id)}
+                        >
+                          <i className="fas fa-trash-alt"></i>
+                        </button>
+                        <button
+                          className="btn btn-sm btn-info ms-2"
+                          onClick={() => handleCopyCoupon(c.code)}
+                          title="Copy to clipboard"
+                        >
+                          <i className="fas fa-copy"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  </motion.div>
+)}
 
 {activeTab === 'Insights' && (
   <motion.div
