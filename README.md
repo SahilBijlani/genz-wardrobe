@@ -1,70 +1,129 @@
-# Getting Started with Create React App
+# 🛒 Genz-Wardrobe — Full-Stack E-Commerce Platform
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern, fully responsive e-commerce application built with **React**, integrated with **Firebase**, **Razorpay**, **Ollama AI**, and various advanced features including **voice search**, **role-based admin panel**, **real-time subscription management**, and more.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 🚀 Features
 
-### `npm start`
+### 👤 User Functionality
+- 🔐 **Login & Register**: Firebase Authentication with email-password flow
+- 🛍️ **Product Display**: Product catalog fetched from **FakeStore API**
+- 🎙️ **Voice Search**: Search products via voice commands
+- 🎥 **Animations**: Enhanced user experience with **Framer Motion**
+- 🧠 **AI Chatbot**: Integrated **Ollama (LLaMA3)** powered shopping assistant
+- 🧾 **Offers & Coupons**: Avail exclusive product discounts
+- 🚚 **Fastest Delivery**: Display estimated fastest delivery per product
+- 🧪 **Advanced Filtering**: Dynamic product filters (price, category, availability, etc.)
+- 🛒 **Cart & Checkout**: Seamless add to cart, order placement
+- 💳 **Payment Gateway**: Razorpay integration for real-time payments
+- 🔳 **QR Payment**: Supports QR-based payment (via `react-qr-code`)
+- ✉️ **Contact Us**: Email queries using **Email.js**
+- 📦 **Free Delivery**: Option based on user plan or offers
+- ❌ **Page Not Found / Empty Cart Pages** for smooth UX
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### 🛠️ Admin Dashboard
+- 🔑 **Access Control (ACL)**: Role-based access (admin/user)
+- 📦 **Inventory Management**:
+  - Track units in stock
+  - Monitor how many units sold in the past month
+- ➕ **Add/Edit/Delete Products**
+- 🏷️ **Manage Offers & Coupons**
+- 📊 **Real-time Subscription Plans**: View & upgrade plans (Basic, Standard, Prime)
 
-### `npm test`
+---
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 💡 Subscription System
+- 🪙 **Plans**: Basic | Standard | Prime
+- 🔁 **Real-Time Updates**: Users can subscribe or upgrade dynamically
+- 🎁 **Plan Benefits**: Discounts, free delivery, exclusive offers
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 📦 Tech Stack
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+| Technology     | Purpose                        |
+|----------------|--------------------------------|
+| React          | Frontend UI                    |
+| Firebase       | Auth, Firestore DB, Hosting    |
+| FakeStore API  | Product data                   |
+| Razorpay       | Online payment integration     |
+| Framer Motion  | UI animations                  |
+| Email.js       | Contact form email integration |
+| Ollama (LLaMA3)| AI shopping assistant          |
+| Tailwind CSS   | Styling                        |
+| React QR Code  | QR-based payment support       |
+| React Router   | Routing                        |
+| React Context  | Global state management        |
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
+## 📁 Folder Overview
+src/
+├── components/
+│ ├── Navbar.jsx
+│ ├── Footer.jsx
+│ ├── ProductCard.jsx
+│ ├── VoiceSearch.jsx
+│ ├── Offers.jsx
+│ └── ChatBot.jsx
+├── pages/
+│ ├── Home.jsx
+│ ├── Login.jsx
+│ ├── Signup.jsx
+│ ├── Checkout.jsx
+│ ├── AdminDashboard.jsx
+│ ├── PageNotFound.jsx
+│ └── CartEmpty.jsx
+├── context/
+│ ├── AuthContext.jsx
+│ └── SubscriptionContext.jsx
+├── firebase/
+│ └── config.js
+└── App.jsx
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## 🔐 Role-Based Access Control (ACL)
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- 🔓 **User**:
+  - View products
+  - Use voice search, chatbot
+  - Manage cart, place orders
+  - Access offers and contact form
 
-## Learn More
+- 🔒 **Admin**:
+  - Add/edit/delete products
+  - Manage inventory, view sales
+  - Create/manage coupons
+  - Access analytics & subscription data
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+---
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 📌 Notes
 
-### Code Splitting
+- Ensure your Firebase Firestore rules are updated for secure role-based access.
+- Store user roles (`admin`/`user`) in Firestore and validate them during login.
+- Keep your Firebase config and Razorpay keys secure (use `.env`).
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+---
 
-### Analyzing the Bundle Size
+## 📤 Deployment
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+- Hosted on **Netlify**
+- Optimized for both desktop and mobile screens
 
-### Making a Progressive Web App
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## 🤝 Contact
 
-### Advanced Configuration
+Built by **[Sahil Bijlani]**  
+📧 Email: bijlanisahil511@gmail.com  
+🔗 [LinkedIn](https://www.linkedin.com/in/sahil-bijlani-3802a920a/) | [GitLab](https://gitlab.com/sahil-bijlani)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+---
 
-### Deployment
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)

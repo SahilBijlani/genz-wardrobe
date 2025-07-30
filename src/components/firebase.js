@@ -5,12 +5,13 @@ import { getFirestore } from "firebase/firestore";
 
 // Your Firebase config
 const firebaseConfig = {
-  apiKey: "AIzaSyAtgtFA27JVjC4UycNpjduNsAUIB_-0jq4",
-  authDomain: "genz-wardrobe-ae892.firebaseapp.com",
-  projectId: "genz-wardrobe-ae892",
-  storageBucket: "genz-wardrobe-ae892.firebasestorage.app",
-  messagingSenderId: "582922715556",
-  appId: "1:582922715556:web:49214407901fb6b9bbc131",
+  apiKey: "AIzaSyAxRJDIKmySWxVJhdWCcmPRvn1Q2QlhORo",
+  authDomain: "genz-wardrobe-32d8f.firebaseapp.com",
+  projectId: "genz-wardrobe-32d8f",
+  storageBucket: "genz-wardrobe-32d8f.firebasestorage.app",
+  messagingSenderId: "626465589457",
+  appId: "1:626465589457:web:3e9c3e3189977ceb3d5df0",
+  measurementId: "G-SX829H99F0"
 };
 
 // Initialize Firebase
